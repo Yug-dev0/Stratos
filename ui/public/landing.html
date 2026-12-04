@@ -1,0 +1,1361 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stratos — AI Flight Simulator &amp; Digital Twin for SaaS Founders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'crimson-brand': '#BE123C',
+        'teal-verified': '#0F766E',
+        'amber-caution': '#B45309',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1E1415',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF8F7',
+        'light-surface-container': '#FFF0F0',
+        'light-surface-container-high': '#F9E2E3',
+        'light-on-surface': '#1E1415',
+        'light-on-surface-variant': '#5B4041',
+        'light-outline': '#8F6F70',
+        'light-outline-variant': '#E3BDBF',
+        'light-inverse-surface': '#1E1415',
+        'light-inverse-on-surface': '#FFF8F7',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#00504A',
+        'dark-on-secondary-container': '#99EFE5',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E0F10',
+        'dark-on-background': '#F9DCDC',
+        'dark-surface': '#1E0F10',
+        'dark-surface-container-lowest': '#180A0B',
+        'dark-surface-container-low': '#271718',
+        'dark-surface-container': '#2B1B1C',
+        'dark-surface-container-high': '#372626',
+        'dark-on-surface': '#F9DCDC',
+        'dark-on-surface-variant': '#E3BDBF',
+        'dark-outline': '#AA888A',
+        'dark-outline-variant': '#5B4041',
+        'dark-inverse-surface': '#FFF8F7',
+        'dark-inverse-on-surface': '#1E1415',
+        'dark-inverse-primary': '#95002A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '420ms',
+        'chart-draw': '700ms',
+        'ticker-slide': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'chart-draw': '80ms',
+        'ticker-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'ticker-slide': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    .vt-swiss-grid {
+      background-image: radial-gradient(rgba(143, 111, 112, 0.22) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    @keyframes vt-marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .vt-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: vt-marquee 28s linear infinite;
+    }
+    .vt-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes vt-float-subtle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .vt-float-card {
+      animation: vt-float-subtle 5.5s ease-in-out infinite;
+    }
+
+    @keyframes vt-pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .vt-live-ring {
+      animation: vt-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes vt-panel-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vt-panel-animate {
+      animation: vt-panel-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .vt-reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vt-chart-path {
+      transition: d 360ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vt-bar-scale {
+      transform-origin: bottom;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease-out;
+    }
+
+    @keyframes vt-orbit-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .vt-orbit-cw {
+      animation: vt-orbit-slow 24s linear infinite;
+    }
+    .vt-orbit-ccw {
+      animation: vt-orbit-slow 18s linear infinite reverse;
+    }
+
+    @keyframes vt-sweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .vt-sweep-bar {
+      animation: vt-sweep 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vt-marquee-track, .vt-float-card, .vt-live-ring, .vt-panel-animate, .vt-orbit-cw, .vt-orbit-ccw, .vt-sweep-bar { animation: none !important; }
+      .vt-reveal, .vt-chart-path, .vt-bar-scale { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+        <a href="#" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <!-- Custom Stratos Vector Logo -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" class="fill-light-primary"></rect>
+            <path d="M8 18L14 8L20 18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform-box: fill-box; transform-origin: center;"></path>
+            <path d="M10.5 19.5L14 13.5L17.5 19.5" stroke="#99EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform-box: fill-box; transform-origin: center;"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Stratos</span>
+        </a>
+
+        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-8">
+          <a href="#board-arena" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Board Arena</a>
+          <a href="#simulator" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Stress-Test Sandbox</a>
+          <a href="#decision-report" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Decision Report</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/login" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Sign In</span>
+          </a>
+          <a href="/app" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform transition-colors duration-state-change ease-state-change shadow-sm">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Launch Simulator</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Section 1: Editorial Narrative Hero + Interactive 3-Pillar Command Preview -->
+      <section class="pt-12 pb-16 border-b border-light-outline-variant bg-light-surface vt-swiss-grid">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Left: Editorial Narrative -->
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+              <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span class="vt-live-ring absolute inline-flex h-full w-full rounded-full bg-light-secondary"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-light-secondary"></span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">OPERATIONAL DIGITAL TWIN • v2.4</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Flight-test bet-the-company SaaS calls before you ship them.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Before you change pricing, hire Enterprise AEs, or commit burn, Stratos’s adversarial AI executive board stress-tests your move, settles deadlocks with deterministic financial simulations instead of voting, and outputs a mathematically verified decision report.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="/app" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform transition-colors duration-state-change ease-state-change shadow-sm">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Open Executive Console</span>
+              </a>
+
+              <a href="#board-arena" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Run Board Stress-Test</span>
+              </a>
+            </div>
+
+            <!-- Key Telemetry Proof Bar -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-light-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">10,000</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Deterministic paths/run</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">0</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Board opinion votes</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">1.4s</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Audit hash generation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 3-Pillar Hero Command Preview -->
+          <div class="lg:col-span-6">
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-5 shadow-md vt-float-card">
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">flight_takeoff</span>
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Twin Cockpit: Seed-Stage SaaS</span>
+                </div>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">LIVE MODEL</span>
+                </span>
+              </div>
+
+              <!-- Hero Tabs (Board Debate / Financial Sim / Verified Report) -->
+              <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="mt-4">
+                <div role="tablist" aria-label="Hero twin preview modes" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+                  <button role="tab" id="hero-tab-debate" aria-selected="true" aria-controls="hero-panel-debate" tabindex="0" data-hero-tab="debate" class="hero-tab-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                    <span data-design-text-token="label-sm">Board Debate</span>
+                  </button>
+                  <button role="tab" id="hero-tab-sim" aria-selected="false" aria-controls="hero-panel-sim" tabindex="-1" data-hero-tab="sim" class="hero-tab-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">ssid_chart</span>
+                    <span data-design-text-token="label-sm">Deterministic Sim</span>
+                  </button>
+                  <button role="tab" id="hero-tab-report" aria-selected="false" aria-controls="hero-panel-report" tabindex="-1" data-hero-tab="report" class="hero-tab-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm">Verified Report</span>
+                  </button>
+                </div>
+
+                <!-- Panel 1: Board Debate -->
+                <div role="tabpanel" id="hero-panel-debate" aria-labelledby="hero-tab-debate" class="hero-tab-panel mt-4 flex flex-col gap-3">
+                  <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-1">
+                      <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">AI CFO • RISK ENGINE</span>
+                      <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                        “Switching to usage-based + 20% price lift risks +3.4% SMB logo churn in Month 2 before expansion kicks in.”
+                      </p>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">VETO</span>
+                  </div>
+
+                  <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-1">
+                      <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">AI CRO • REVENUE ENGINE</span>
+                      <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                        “Mid-market seat compression is capping ACV. Usage tiers unlock +$410K net new ARR by Q4.”
+                      </p>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">APPROVE</span>
+                  </div>
+
+                  <div class="p-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-between gap-3">
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">DEADLOCK DETECTED → SOLVING VIA DETERMINISTIC SIM</span>
+                    <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">bolt</span>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Deterministic Sim -->
+                <div role="tabpanel" id="hero-panel-sim" aria-labelledby="hero-tab-sim" class="hero-tab-panel mt-4 flex flex-col gap-3" hidden>
+                  <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">12-MONTH ARR CONVERGENCE</span>
+                      <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">+18.4% NET LIFT</span>
+                    </div>
+                    <svg viewBox="0 0 360 110" class="w-full h-28 overflow-visible" aria-label="12-month ARR convergence chart">
+                      <line x1="0" y1="90" x2="360" y2="90" class="stroke-light-outline-variant" stroke-width="1"></line>
+                      <line x1="0" y1="50" x2="360" y2="50" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="3 3"></line>
+                      <path d="M 10 85 Q 110 78, 210 66 T 350 48" fill="none" class="stroke-light-outline" stroke-width="2" stroke-dasharray="5 5" style="transform-box: fill-box; transform-origin: center;"></path>
+                      <path d="M 10 85 Q 110 72, 210 44 T 350 14" fill="none" class="stroke-light-secondary" stroke-width="3" stroke-linecap="round" style="transform-box: fill-box; transform-origin: center;"></path>
+                      <circle cx="350" cy="14" r="4.5" class="fill-light-secondary" style="transform-box: fill-box; transform-origin: center;"></circle>
+                    </svg>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3">
+                    <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                      <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Runway</span>
+                      <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">21.6 mo</span>
+                    </div>
+                    <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                      <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">NRR</span>
+                      <span class="font-mono text-title-lg text-light-secondary tabular-nums" data-design-text-token="title-lg">118.4%</span>
+                    </div>
+                    <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                      <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Payback</span>
+                      <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">10.8 mo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Verified Report -->
+                <div role="tabpanel" id="hero-panel-report" aria-labelledby="hero-tab-report" class="hero-tab-panel mt-4 flex flex-col gap-3" hidden>
+                  <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">REPORT #VT-2026-0419</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">VERIFIED PASS</span>
+                    </div>
+                    <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Proceed with Hybrid Usage Floor + 20% Lift</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                      Grandfather existing SMB cohorts for 90 days; apply usage metering to new mid-market contracts immediately.
+                    </p>
+                    <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">SHA-256: 8f4a91...c91e</span>
+                      <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">94.2% CONFIDENCE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Continuous Moving Telemetry Ticker -->
+      <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline-variant overflow-hidden py-3" aria-label="Live simulation telemetry strip">
+        <div class="vt-marquee-track flex items-center gap-10">
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            USAGE-BASED +20% LIFT: +18.4% NRR VERIFIED
+          </span>
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-inverse-primary" aria-hidden="true"></span>
+            HIRE 4 ENTERPRISE AES: 19.4 MO RUNWAY FLOOR
+          </span>
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            CAC PAYBACK TARGET: 10.8 MO DETERMINISTIC
+          </span>
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-inverse-primary" aria-hidden="true"></span>
+            CFO VS CRO DEADLOCKS SETTLED BY MATH: 100%
+          </span>
+          <!-- Duplicate for seamless loop -->
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            USAGE-BASED +20% LIFT: +18.4% NRR VERIFIED
+          </span>
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-inverse-primary" aria-hidden="true"></span>
+            HIRE 4 ENTERPRISE AES: 19.4 MO RUNWAY FLOOR
+          </span>
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            CAC PAYBACK TARGET: 10.8 MO DETERMINISTIC
+          </span>
+          <span class="font-mono text-mono-sm tabular-nums whitespace-nowrap flex items-center gap-2" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-light-inverse-primary" aria-hidden="true"></span>
+            CFO VS CRO DEADLOCKS SETTLED BY MATH: 100%
+          </span>
+        </div>
+      </div>
+
+      <!-- Section 2: Interactive Adversarial AI Executive Board Arena -->
+      <section id="board-arena" class="py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-8 vt-reveal">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">01 / ADVERSARIAL AI EXECUTIVE BOARD</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+                Executives clash. Deterministic math settles the tie.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pick a high-stakes founder scenario and run the 3-stage stress-test. Watch the AI CFO, CRO, and COO argue their incentives—then watch the simulation engine override opinions with cash-flow reality.
+              </p>
+            </div>
+
+            <button id="run-stress-test-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg" id="run-stress-test-label">Run 3-Stage Stress-Test</span>
+            </button>
+          </div>
+
+          <!-- Scenario Selector Pills -->
+          <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Founder decision scenarios">
+            <button type="button" data-scenario="pricing" class="scenario-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Usage-Based + 20% Lift</span>
+            </button>
+            <button type="button" data-scenario="hiring" class="scenario-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Hire 4 Enterprise AEs</span>
+            </button>
+            <button type="button" data-scenario="cac" class="scenario-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Cut Paid CAC 35%</span>
+            </button>
+          </div>
+
+          <!-- Animated Progress Stepper -->
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <span id="arena-stage-text" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">STAGE 1 OF 3: INITIAL EXECUTIVE STANCES</span>
+              <span id="arena-stage-badge" class="px-3 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">READY TO SIMULATE</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="arena-progress-bar" class="h-full bg-light-primary origin-left transition-transform duration-surface-enter ease-surface-enter" style="transform: scaleX(0.33);"></div>
+            </div>
+          </div>
+
+          <!-- 3 Executive Board Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- CFO Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="board-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-transform transition-shadow duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Chief Financial Officer</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">BURN &amp; CHURN GUARDRAIL</p>
+                  </div>
+                  <span id="cfo-badge" class="px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">VETO</span>
+                </header>
+                <p id="cfo-quote" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  “Raising prices 20% while switching to usage billing triggers +3.4% SMB churn in Q2. Runway drops 2.1 months if expansion lags.”
+                </p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">Primary Metric</span>
+                <span id="cfo-metric" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">-2.1 mo Runway Risk</span>
+              </div>
+            </article>
+
+            <!-- CRO Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="board-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-transform transition-shadow duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Chief Revenue Officer</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ACV &amp; EXPANSION ENGINE</p>
+                  </div>
+                  <span id="cro-badge" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">APPROVE</span>
+                </header>
+                <p id="cro-quote" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  “Enterprise accounts underpay by 38% under flat seats. Usage metering captures API volume growth and lifts NRR above 118%.”
+                </p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">Primary Metric</span>
+                <span id="cro-metric" class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">+$410K Net ARR</span>
+              </div>
+            </article>
+
+            <!-- COO Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="board-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-transform transition-shadow duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Chief Operating Officer</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EXECUTION &amp; SUPPORT LOAD</p>
+                  </div>
+                  <span id="coo-badge" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">CONDITIONAL</span>
+                </header>
+                <p id="coo-quote" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  “Billing migration consumes 3 sprints. Only viable if we grandfather legacy SMBs for 90 days to prevent support ticket spikes.”
+                </p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">Primary Metric</span>
+                <span id="coo-metric" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">90-Day Grandfather</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Live Pricing & Hiring Stress-Test Sandbox -->
+      <section id="simulator" class="py-16 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-8 vt-reveal">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">02 / LIVE DETERMINISTIC SANDBOX</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+                Drag the levers. Watch the twin recalculate 12 months of cash flow.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Adjust price lift, Enterprise AE headcount, and logo churn sensitivity. The deterministic engine updates your ARR trajectory, P10–P90 confidence band, and monthly cashflow bars in real time.
+              </p>
+            </div>
+
+            <!-- Preset Chips -->
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Simulation presets">
+              <button type="button" data-preset="safe" class="preset-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-secondary font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">Bootstrapped Safe</span>
+              </button>
+              <button type="button" data-preset="balanced" class="preset-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">Balanced Series A</span>
+              </button>
+              <button type="button" data-preset="blitz" class="preset-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">Aggressive Blitz</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Left: Interactive Sliders -->
+            <div class="lg:col-span-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-6">
+                <!-- Slider 1: Price Lift -->
+                <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2 w-full">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Pricing Lift (%)</span>
+                    <span id="val-price-lift" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">+20%</span>
+                  </div>
+                  <input id="input-price-lift" type="range" min="0" max="45" value="20" step="1" class="w-full accent-light-primary cursor-pointer">
+                  <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span>0%</span>
+                    <span>+22%</span>
+                    <span>+45%</span>
+                  </div>
+                </label>
+
+                <!-- Slider 2: AE Headcount -->
+                <label data-component-id="slider-discrete" data-component-type="slider" data-component-variant="discrete" class="flex flex-col gap-2 w-full">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">New Enterprise AEs (Q2)</span>
+                    <span id="val-ae-count" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">2 AEs</span>
+                  </div>
+                  <input id="input-ae-count" type="range" min="0" max="8" value="2" step="1" class="w-full accent-light-primary cursor-pointer">
+                  <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span>0</span>
+                    <span>4</span>
+                    <span>8</span>
+                  </div>
+                </label>
+
+                <!-- Slider 3: Churn Sensitivity -->
+                <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2 w-full">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Logo Churn Sensitivity</span>
+                    <span id="val-churn-rate" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">2.4%</span>
+                  </div>
+                  <input id="input-churn-rate" type="range" min="0.5" max="6.0" value="2.4" step="0.1" class="w-full accent-light-primary cursor-pointer">
+                  <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span>0.5%</span>
+                    <span>3.0%</span>
+                    <span>6.0%</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Animated 12-Month Net Cashflow Sparkbars -->
+              <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">12-MO COHORT VELOCITY</span>
+                  <button id="reset-sim-btn" type="button" class="font-label text-label-sm text-light-primary hover:underline cursor-pointer" data-design-text-token="label-sm">Reset</button>
+                </div>
+                <div id="sim-sparkbars" class="h-12 flex items-end gap-1.5" aria-hidden="true">
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.32);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.38);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.45);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.52);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.60);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.68);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.75);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.82);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.88);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.92);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(0.96);"></div>
+                  <div class="vt-bar-scale flex-1 h-full rounded-sm bg-light-secondary" style="transform: scaleY(1.0);"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Live Animated SVG Trajectory + Confidence Band + Telemetry Readouts -->
+            <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">12-Month Deterministic ARR Trajectory</h3>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SHADED: P10–P90 BAND • SOLID: TWIN PATH • DASHED: STATUS QUO</p>
+                </div>
+                <span id="sim-verdict-badge" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                  VERIFIED PASS
+                </span>
+              </div>
+
+              <!-- Dynamic SVG Chart -->
+              <div class="relative w-full">
+                <svg id="sim-svg" viewBox="0 0 600 220" class="w-full h-56 overflow-visible" aria-label="Interactive ARR trajectory chart">
+                  <!-- Grid lines -->
+                  <line x1="40" y1="185" x2="585" y2="185" class="stroke-light-outline-variant" stroke-width="1"></line>
+                  <line x1="40" y1="130" x2="585" y2="130" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="75" x2="585" y2="75" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="20" x2="585" y2="20" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="4 4"></line>
+
+                  <!-- Y-Axis Labels -->
+                  <text x="0" y="189" class="fill-light-on-surface-variant font-mono text-[11px]">$2.4M</text>
+                  <text x="0" y="134" class="fill-light-on-surface-variant font-mono text-[11px]">$3.2M</text>
+                  <text x="0" y="79" class="fill-light-on-surface-variant font-mono text-[11px]">$4.0M</text>
+                  <text x="0" y="24" class="fill-light-on-surface-variant font-mono text-[11px]">$4.8M</text>
+
+                  <!-- Shaded P10-P90 Confidence Band -->
+                  <path id="sim-band-path" d="M 45 180 C 180 142, 360 88, 580 34 L 580 78 C 360 122, 180 160, 45 180 Z" class="vt-chart-path fill-light-secondary-container/50" style="transform-box: fill-box; transform-origin: center;"></path>
+
+                  <!-- Baseline Path -->
+                  <path id="sim-baseline-path" d="M 45 180 C 180 165, 360 148, 580 128" fill="none" class="stroke-light-outline" stroke-width="2" stroke-dasharray="6 6" style="transform-box: fill-box; transform-origin: center;"></path>
+
+                  <!-- Simulated Path -->
+                  <path id="sim-active-path" d="M 45 180 C 180 150, 360 105, 580 56" fill="none" class="vt-chart-path stroke-light-secondary" stroke-width="3.5" stroke-linecap="round" style="transform-box: fill-box; transform-origin: center;"></path>
+
+                  <!-- End Node -->
+                  <circle id="sim-end-dot" cx="580" cy="56" r="6" class="fill-light-secondary transition-transform duration-state-change" style="transform-box: fill-box; transform-origin: center;"></circle>
+                </svg>
+              </div>
+
+              <!-- 4 Live Telemetry KPIs -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">12-Mo ARR</span>
+                  <span id="kpi-arr" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$3.84M</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Net Retention</span>
+                  <span id="kpi-nrr" class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">118.4%</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cash Runway</span>
+                  <span id="kpi-runway" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">20.8 mo</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CAC Payback</span>
+                  <span id="kpi-payback" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">11.2 mo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: High-Contrast Obsidian Telemetry Band (Opinion Voting vs Deterministic Math) -->
+      <section class="py-16 bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline-variant overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">DETERMINISTIC OVERRIDE ENGINE</span>
+            </div>
+
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-inverse-on-surface text-balance" data-design-text-token="display-md">
+              Boards vote on gut feel. Stratos settles with cash-flow math.
+            </h2>
+
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Toggle between a traditional executive meeting and a Stratos deterministic flight test to see how variance, runway exposure, and execution alignment shift.
+            </p>
+
+            <!-- Interactive Mode Toggle -->
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-dark-surface-container border border-dark-outline-variant self-start" role="group" aria-label="Comparison mode">
+              <button type="button" data-compare="voting" class="compare-btn px-4 py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">Gut-Feel Voting</span>
+              </button>
+              <button type="button" data-compare="twin" class="compare-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">Stratos Solver</span>
+              </button>
+            </div>
+
+            <!-- Animated Comparison Bars -->
+            <div class="flex flex-col gap-4 pt-2">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Forecast Accuracy (12-Mo ARR)</span>
+                  <span id="cmp-acc-val" class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">94.2%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface-container overflow-hidden">
+                  <div id="cmp-acc-bar" class="h-full bg-dark-secondary origin-left transition-transform duration-surface-enter ease-surface-enter" style="transform: scaleX(0.94);"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Unhedged Runway Risk</span>
+                  <span id="cmp-risk-val" class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">5.8%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface-container overflow-hidden">
+                  <div id="cmp-risk-bar" class="h-full bg-dark-primary origin-left transition-transform duration-surface-enter ease-surface-enter" style="transform: scaleX(0.06);"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Executive Alignment Speed</span>
+                  <span id="cmp-align-val" class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">1.4s Deterministic</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface-container overflow-hidden">
+                  <div id="cmp-align-bar" class="h-full bg-dark-secondary origin-left transition-transform duration-surface-enter ease-surface-enter" style="transform: scaleX(0.96);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Animated Orbital Twin-Vector Telemetry Radar -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-72 h-72 rounded-full bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-center p-4 shadow-lg">
+              <svg viewBox="0 0 240 240" class="w-full h-full overflow-visible" aria-label="Animated deterministic telemetry radar">
+                <!-- Outer rotating dashed ring -->
+                <circle cx="120" cy="120" r="106" fill="none" class="stroke-dark-outline-variant vt-orbit-cw" stroke-width="1.5" stroke-dasharray="8 6" style="transform-box: fill-box; transform-origin: center;"></circle>
+                <!-- Middle counter-rotating ring -->
+                <circle cx="120" cy="120" r="76" fill="none" class="stroke-dark-secondary vt-orbit-ccw" stroke-width="1.5" stroke-dasharray="18 8" style="transform-box: fill-box; transform-origin: center;"></circle>
+                <!-- Inner solid ring -->
+                <circle cx="120" cy="120" r="44" fill="none" class="stroke-dark-primary" stroke-width="1.5" style="transform-box: fill-box; transform-origin: center;"></circle>
+                <!-- Crosshairs -->
+                <line x1="120" y1="8" x2="120" y2="232" class="stroke-dark-outline-variant" stroke-width="1"></line>
+                <line x1="8" y1="120" x2="232" y2="120" class="stroke-dark-outline-variant" stroke-width="1"></line>
+                <!-- Orbiting Vector Nodes -->
+                <g class="vt-orbit-cw" style="transform-box: fill-box; transform-origin: center;">
+                  <circle cx="120" cy="14" r="5" class="fill-dark-primary"></circle>
+                  <circle cx="226" cy="120" r="4" class="fill-dark-secondary"></circle>
+                </g>
+                <g class="vt-orbit-ccw" style="transform-box: fill-box; transform-origin: center;">
+                  <circle cx="120" cy="44" r="4.5" class="fill-dark-secondary"></circle>
+                </g>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span id="radar-center-val" class="font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">10,000</span>
+                <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">PATHS VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Mathematically Verified Decision Report & Interactive Sensitivity Matrix -->
+      <section id="decision-report" class="py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-8 vt-reveal">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">03 / MATHEMATICALLY VERIFIED DECISION REPORT</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+                An audit ledger your board can’t argue with.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Click any cell in the sensitivity matrix below to test its exact coordinates in the simulator, or verify the cryptographic hash.
+              </p>
+            </div>
+
+            <button id="verify-hash-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">verified_user</span>
+              <span id="verify-hash-label" class="font-label text-label-lg" data-design-text-token="label-lg">Verify Deterministic Hash</span>
+            </button>
+          </div>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-6">
+            <header class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-light-outline-variant">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">DECISION AUDIT #VT-2026-0419 • DETERMINISTIC SOLVER</span>
+                <h3 id="report-headline" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Recommendation: Execute +20% Pricing Lift &amp; Hire 2 Enterprise AEs
+                </h3>
+              </div>
+              <span id="report-hash-pill" class="px-3 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums transition-colors duration-state-change" data-design-text-token="mono-sm">
+                SHA-256: 8f4a...c91e
+              </span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Worst-Case P10 Runway</span>
+                <span id="report-p10" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">16.8 mo</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Clears 15-month Series A buffer floor.</span>
+              </div>
+
+              <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Break-Even Month</span>
+                <span id="report-breakeven" class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">Month 5</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ACV expansion overtakes initial logo churn.</span>
+              </div>
+
+              <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Board Consensus</span>
+                <span id="report-consensus" class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">3 / 3 Settled</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">CFO veto lifted via 90-day SMB grandfathering.</span>
+              </div>
+            </div>
+
+            <!-- Interactive 4x3 Sensitivity Heatmap -->
+            <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Interactive Sensitivity Matrix (Click any cell to sync Sandbox)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">PRICE LIFT × CHURN</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant"></div>
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+10% Lift</div>
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+20% Lift</div>
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+30% Lift</div>
+
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant text-left tabular-nums">1.5% Churn</div>
+                <button type="button" data-cell-lift="10" data-cell-churn="1.5" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">111.6% PASS</button>
+                <button type="button" data-cell-lift="20" data-cell-churn="1.5" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">120.1% PASS</button>
+                <button type="button" data-cell-lift="30" data-cell-churn="1.5" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">128.6% PASS</button>
+
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant text-left tabular-nums">2.4% Churn</div>
+                <button type="button" data-cell-lift="10" data-cell-churn="2.4" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">109.7% PASS</button>
+                <button type="button" data-cell-lift="20" data-cell-churn="2.4" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container ring-2 ring-light-secondary font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">118.2% PASS</button>
+                <button type="button" data-cell-lift="30" data-cell-churn="2.4" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">126.7% PASS</button>
+
+                <div class="p-2 font-mono text-mono-sm text-light-on-surface-variant text-left tabular-nums">4.5% Churn</div>
+                <button type="button" data-cell-lift="10" data-cell-churn="4.5" class="matrix-cell p-2.5 rounded-md bg-light-error-container text-light-on-error-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">105.3% RISK</button>
+                <button type="button" data-cell-lift="20" data-cell-churn="4.5" class="matrix-cell p-2.5 rounded-md bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">113.8% HOLD</button>
+                <button type="button" data-cell-lift="30" data-cell-churn="4.5" class="matrix-cell p-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums hover:scale-[1.03] transition-transform duration-state-change cursor-pointer">122.3% PASS</button>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                SIMULATED ACROSS 10,000 COHORT TRAJECTORIES • ZERO HALLUCINATED ARITHMETIC
+              </span>
+              <a href="#simulator" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+                <span>Adjust parameters above</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 6: Interactive Twin Architecture Accordion -->
+      <section class="py-16 bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">04 / SYSTEM ARCHITECTURE</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              How the digital twin eliminates hallucinated math.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              LLMs debate strategy and surface edge cases. Pure deterministic solvers compute every dollar, cohort, and runway month.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+              <button type="button" class="acc-btn w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="true">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Operational Ledger Ingestion (Stripe, QuickBooks, HubSpot)</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary acc-icon transition-transform duration-state-change" style="transform: rotate(180deg);" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="acc-body px-5 pb-5">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Builds a live cohort-level replica of your MRR movements, expansion curves, gross margin, and AE ramp times before a single agent speaks.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+              <button type="button" class="acc-btn w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2. Adversarial Executive Board Stress-Test</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary acc-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="acc-body px-5 pb-5" hidden>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  AI CFO, CRO, and COO agents attack your proposal from conflicting incentive functions—surfacing hidden churn, ramp burn, and support bottlenecks.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+              <button type="button" class="acc-btn w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. 10,000-Path Deterministic Solver &amp; SHA-256 Report</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary acc-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="acc-body px-5 pb-5" hidden>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Deadlocks are never settled by agent voting. Every parameter is run through a deterministic financial engine and sealed into a reproducible decision report.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-10">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" class="fill-light-primary"></rect>
+            <path d="M8 18L14 8L20 18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Stratos</span>
+        </div>
+        <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+          DETERMINISTIC ENGINE v2.4 • OPERATIONAL DIGITAL TWIN FOR SAAS FOUNDERS
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Scroll-triggered reveal animations
+      var reveals = document.querySelectorAll('.vt-reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 2. Hero 3-Pillar Tabs with entrance animation
+      var heroTabBtns = document.querySelectorAll('.hero-tab-btn');
+      var heroPanels = document.querySelectorAll('.hero-tab-panel');
+      heroTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-hero-tab');
+          heroTabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.setAttribute('tabindex', active ? '0' : '-1');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          heroPanels.forEach(function (panel) {
+            if (panel.id === 'hero-panel-' + target) {
+              panel.removeAttribute('hidden');
+              panel.classList.remove('vt-panel-animate');
+              void panel.offsetWidth;
+              panel.classList.add('vt-panel-animate');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // 3. Adversarial Board Arena Scenarios + 3-Stage Runner
+      var scenarios = {
+        pricing: {
+          cfoQuote: '“Raising prices 20% while switching to usage billing triggers +3.4% SMB churn in Q2. Runway drops 2.1 months if expansion lags.”',
+          cfoMetric: '-2.1 mo Runway Risk',
+          croQuote: '“Enterprise accounts underpay by 38% under flat seats. Usage metering captures API volume growth and lifts NRR above 118%.”',
+          croMetric: '+$410K Net ARR',
+          cooQuote: '“Billing migration consumes 3 sprints. Only viable if we grandfather legacy SMBs for 90 days to prevent support ticket spikes.”',
+          cooMetric: '90-Day Grandfather',
+          settledCfo: '“Simulation confirms 90-day grandfathering caps churn at 1.9%. Runway expands +1.8 months by Month 5.”',
+          settledBadge: 'SETTLED: PASS'
+        },
+        hiring: {
+          cfoQuote: '“4 Enterprise AEs add $720K annualized burn before their 6-month ramp closes a single deal. Cash trough hits Month 7.”',
+          cfoMetric: '-$720K Ramp Burn',
+          croQuote: '“Inbound enterprise pipeline is up 3.2x. Without 4 AEs now, we leave $1.4M in Q4 renewals unworked.”',
+          croMetric: '+$1.40M Pipeline',
+          cooQuote: '“Onboarding 4 AEs simultaneously saturates Sales Enablement. Staggering 2 in Q2 and 2 in Q3 keeps ramp velocity intact.”',
+          cooMetric: 'Stagger 2 + 2',
+          settledCfo: '“Staggered 2+2 hiring keeps P10 runway above 17.2 months while capturing 88% of pipeline.”',
+          settledBadge: 'SETTLED: STAGGER'
+        },
+        cac: {
+          cfoQuote: '“Cutting paid acquisition 35% immediately extends runway by +3.4 months and drops blended CAC payback under 9 months.”',
+          cfoMetric: '+3.4 mo Runway',
+          croQuote: '“Top-of-funnel self-serve signups drop 28%, starving our mid-market expansion feeder in Q3 and Q4.”',
+          croMetric: '-28% Funnel Feeder',
+          cooQuote: '“Reallocating 15% of paid spend to partner referrals preserves high-intent leads without bloating ad spend.”',
+          cooMetric: 'Shift to Partners',
+          settledCfo: '“20% paid trim + partner shift preserves 94% of qualified pipeline while saving $280K/yr.”',
+          settledBadge: 'SETTLED: HYBRID'
+        }
+      };
+
+      var activeScenario = 'pricing';
+      var scenarioBtns = document.querySelectorAll('.scenario-btn');
+      var cfoQuoteEl = document.getElementById('cfo-quote');
+      var cfoMetricEl = document.getElementById('cfo-metric');
+      var cfoBadgeEl = document.getElementById('cfo-badge');
+      var croQuoteEl = document.getElementById('cro-quote');
+      var croMetricEl = document.getElementById('cro-metric');
+      var cooQuoteEl = document.getElementById('coo-quote');
+      var cooMetricEl = document.getElementById('coo-metric');
+      var cooBadgeEl = document.getElementById('coo-badge');
+      var stageTextEl = document.getElementById('arena-stage-text');
+      var stageBadgeEl = document.getElementById('arena-stage-badge');
+      var progressBarEl = document.getElementById('arena-progress-bar');
+      var runBtn = document.getElementById('run-stress-test-btn');
+      var runLabel = document.getElementById('run-stress-test-label');
+      var runnerTimer = null;
+
+      function applyScenario(key) {
+        activeScenario = key;
+        var s = scenarios[key];
+        cfoQuoteEl.textContent = s.cfoQuote;
+        cfoMetricEl.textContent = s.cfoMetric;
+        croQuoteEl.textContent = s.croQuote;
+        croMetricEl.textContent = s.croMetric;
+        cooQuoteEl.textContent = s.cooQuote;
+        cooMetricEl.textContent = s.cooMetric;
+
+        cfoBadgeEl.textContent = 'VETO';
+        cfoBadgeEl.className = 'px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm transition-colors duration-state-change';
+        cooBadgeEl.textContent = 'CONDITIONAL';
+        cooBadgeEl.className = 'px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+
+        stageTextEl.textContent = 'STAGE 1 OF 3: INITIAL EXECUTIVE STANCES';
+        stageBadgeEl.textContent = 'READY TO SIMULATE';
+        stageBadgeEl.className = 'px-3 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm';
+        progressBarEl.style.transform = 'scaleX(0.33)';
+      }
+
+      scenarioBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (runnerTimer) { clearTimeout(runnerTimer); runnerTimer = null; }
+          var key = btn.getAttribute('data-scenario');
+          scenarioBtns.forEach(function (b) {
+            var isSelected = b === btn;
+            b.className = isSelected
+              ? 'scenario-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer'
+              : 'scenario-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+          });
+          applyScenario(key);
+        });
+      });
+
+      runBtn.addEventListener('click', function () {
+        if (runnerTimer) clearTimeout(runnerTimer);
+        var s = scenarios[activeScenario];
+        runLabel.textContent = 'Running 10,000 Paths...';
+        stageTextEl.textContent = 'STAGE 2 OF 3: OVERRIDING OPINIONS WITH DETERMINISTIC SOLVER';
+        stageBadgeEl.textContent = 'SIMULATING';
+        progressBarEl.style.transform = 'scaleX(0.68)';
+
+        runnerTimer = setTimeout(function () {
+          stageTextEl.textContent = 'STAGE 3 OF 3: MATHEMATICAL CONSENSUS REACHED';
+          stageBadgeEl.textContent = s.settledBadge;
+          stageBadgeEl.className = 'px-3 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+          progressBarEl.style.transform = 'scaleX(1)';
+          cfoQuoteEl.textContent = s.settledCfo;
+          cfoBadgeEl.textContent = 'VERIFIED';
+          cfoBadgeEl.className = 'px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change';
+          cooBadgeEl.textContent = 'ALIGNED';
+          cooBadgeEl.className = 'px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change';
+          runLabel.textContent = 'Re-Run Stress-Test';
+        }, 750);
+      });
+
+      // 4. Live Pricing & Hiring Stress-Test Sandbox + Presets + Confidence Band + Sparkbars
+      var priceInput = document.getElementById('input-price-lift');
+      var aeInput = document.getElementById('input-ae-count');
+      var churnInput = document.getElementById('input-churn-rate');
+      var priceVal = document.getElementById('val-price-lift');
+      var aeVal = document.getElementById('val-ae-count');
+      var churnVal = document.getElementById('val-churn-rate');
+
+      var kpiArr = document.getElementById('kpi-arr');
+      var kpiNrr = document.getElementById('kpi-nrr');
+      var kpiRunway = document.getElementById('kpi-runway');
+      var kpiPayback = document.getElementById('kpi-payback');
+      var verdictBadge = document.getElementById('sim-verdict-badge');
+      var activePath = document.getElementById('sim-active-path');
+      var bandPath = document.getElementById('sim-band-path');
+      var endDot = document.getElementById('sim-end-dot');
+      var sparkbars = document.querySelectorAll('#sim-sparkbars .vt-bar-scale');
+
+      var reportHeadline = document.getElementById('report-headline');
+      var reportP10 = document.getElementById('report-p10');
+      var reportBreakeven = document.getElementById('report-breakeven');
+
+      function updateSandbox() {
+        var lift = parseFloat(priceInput.value);
+        var aes = parseInt(aeInput.value, 10);
+        var churn = parseFloat(churnInput.value);
+
+        priceVal.textContent = '+' + lift + '%';
+        aeVal.textContent = aes + (aes === 1 ? ' AE' : ' AEs');
+        churnVal.textContent = churn.toFixed(1) + '%';
+
+        var baseArr = 2.40;
+        var netRetention = 104 + lift * 0.85 - churn * 2.1 + aes * 1.1;
+        var projectedArr = baseArr * (netRetention / 100) + aes * 0.28;
+        var runway = Math.max(6.0, 22.5 + lift * 0.14 - aes * 1.35 - churn * 0.9);
+        var payback = Math.max(6.2, 12.8 - lift * 0.12 + aes * 0.45 + churn * 0.55);
+
+        kpiArr.textContent = '$' + projectedArr.toFixed(2) + 'M';
+        kpiNrr.textContent = netRetention.toFixed(1) + '%';
+        kpiRunway.textContent = runway.toFixed(1) + ' mo';
+        kpiPayback.textContent = payback.toFixed(1) + ' mo';
+
+        var isHealthy = runway >= 15.0 && netRetention >= 105;
+        verdictBadge.textContent = isHealthy ? 'VERIFIED PASS' : 'RUNWAY RISK DETECTED';
+        verdictBadge.className = isHealthy
+          ? 'px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change'
+          : 'px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm transition-colors duration-state-change';
+
+        activePath.classList.toggle('stroke-light-secondary', isHealthy);
+        activePath.classList.toggle('stroke-light-primary', !isHealthy);
+        endDot.classList.toggle('fill-light-secondary', isHealthy);
+        endDot.classList.toggle('fill-light-primary', !isHealthy);
+        bandPath.classList.toggle('fill-light-secondary-container/50', isHealthy);
+        bandPath.classList.toggle('fill-light-error-container/50', !isHealthy);
+
+        var endY = Math.max(22, Math.min(182, 185 - ((projectedArr - 2.2) / 2.8) * 160));
+        var midY1 = 180 - (180 - endY) * 0.35;
+        var midY2 = 180 - (180 - endY) * 0.72;
+        activePath.setAttribute('d', 'M 45 180 C 180 ' + midY1.toFixed(1) + ', 360 ' + midY2.toFixed(1) + ', 580 ' + endY.toFixed(1));
+        endDot.setAttribute('cy', endY.toFixed(1));
+
+        // Update P10-P90 confidence band around active path
+        var spread = 14 + churn * 3.5;
+        var topEnd = Math.max(10, endY - spread);
+        var botEnd = Math.min(185, endY + spread);
+        var topM1 = Math.max(10, midY1 - spread * 0.45);
+        var topM2 = Math.max(10, midY2 - spread * 0.75);
+        var botM1 = Math.min(185, midY1 + spread * 0.45);
+        var botM2 = Math.min(185, midY2 + spread * 0.75);
+        bandPath.setAttribute('d', 'M 45 180 C 180 ' + topM1.toFixed(1) + ', 360 ' + topM2.toFixed(1) + ', 580 ' + topEnd.toFixed(1) + ' L 580 ' + botEnd.toFixed(1) + ' C 360 ' + botM2.toFixed(1) + ', 180 ' + botM1.toFixed(1) + ', 45 180 Z');
+
+        // Animate 12-month cohort velocity sparkbars
+        var growthFactor = Math.max(0.25, Math.min(1.0, (projectedArr - 2.1) / 2.8));
+        sparkbars.forEach(function (bar, idx) {
+          var t = (idx + 1) / 12;
+          var dip = (idx < 3 && aes > 3) ? -0.12 : 0;
+          var scale = Math.max(0.18, Math.min(1.0, 0.25 + t * growthFactor * 0.75 + dip));
+          bar.style.transform = 'scaleY(' + scale.toFixed(2) + ')';
+          bar.classList.toggle('bg-light-secondary', isHealthy);
+          bar.classList.toggle('bg-light-primary', !isHealthy);
+        });
+
+        reportHeadline.textContent = (isHealthy ? 'Recommendation: Execute +' : 'Warning: Hold +') + lift + '% Pricing Lift & ' + aes + ' Enterprise ' + (aes === 1 ? 'AE' : 'AEs');
+        reportP10.textContent = Math.max(4.5, runway - 3.6).toFixed(1) + ' mo';
+        reportBreakeven.textContent = 'Month ' + Math.max(2, Math.min(11, Math.round(3 + aes * 0.7 + churn * 0.3)));
+      }
+
+      var presets = {
+        safe: { lift: 12, aes: 1, churn: 1.6 },
+        balanced: { lift: 20, aes: 2, churn: 2.4 },
+        blitz: { lift: 32, aes: 7, churn: 3.8 }
+      };
+      var presetBtns = document.querySelectorAll('.preset-btn');
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = presets[btn.getAttribute('data-preset')];
+          presetBtns.forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'preset-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer'
+              : 'preset-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer';
+          });
+          priceInput.value = p.lift;
+          aeInput.value = p.aes;
+          churnInput.value = p.churn;
+          updateSandbox();
+        });
+      });
+
+      [priceInput, aeInput, churnInput].forEach(function (el) {
+        el.addEventListener('input', updateSandbox);
+      });
+
+      document.getElementById('reset-sim-btn').addEventListener('click', function () {
+        priceInput.value = 20;
+        aeInput.value = 2;
+        churnInput.value = 2.4;
+        updateSandbox();
+      });
+
+      // 5. Verify Hash Micro-interaction
+      var verifyBtn = document.getElementById('verify-hash-btn');
+      var verifyLabel = document.getElementById('verify-hash-label');
+      var hashPill = document.getElementById('report-hash-pill');
+      verifyBtn.addEventListener('click', function () {
+        verifyLabel.textContent = 'Hash Verified (100% Match)';
+        hashPill.className = 'px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change';
+        setTimeout(function () {
+          verifyLabel.textContent = 'Verify Deterministic Hash';
+        }, 2400);
+      });
+
+      // 6. Obsidian Comparison Toggle (Gut-Feel Voting vs VentureTwin Solver)
+      var compareBtns = document.querySelectorAll('.compare-btn');
+      var cmpAccVal = document.getElementById('cmp-acc-val');
+      var cmpAccBar = document.getElementById('cmp-acc-bar');
+      var cmpRiskVal = document.getElementById('cmp-risk-val');
+      var cmpRiskBar = document.getElementById('cmp-risk-bar');
+      var cmpAlignVal = document.getElementById('cmp-align-val');
+      var cmpAlignBar = document.getElementById('cmp-align-bar');
+      var radarCenter = document.getElementById('radar-center-val');
+
+      compareBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-compare');
+          compareBtns.forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'compare-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer'
+              : 'compare-btn px-4 py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change cursor-pointer';
+          });
+          if (mode === 'voting') {
+            cmpAccVal.textContent = '41.0%';
+            cmpAccBar.style.transform = 'scaleX(0.41)';
+            cmpRiskVal.textContent = '38.5%';
+            cmpRiskBar.style.transform = 'scaleX(0.39)';
+            cmpAlignVal.textContent = '3 Weeks Debate';
+            cmpAlignBar.style.transform = 'scaleX(0.28)';
+            radarCenter.textContent = '1 VOTE';
+          } else {
+            cmpAccVal.textContent = '94.2%';
+            cmpAccBar.style.transform = 'scaleX(0.94)';
+            cmpRiskVal.textContent = '5.8%';
+            cmpRiskBar.style.transform = 'scaleX(0.06)';
+            cmpAlignVal.textContent = '1.4s Deterministic';
+            cmpAlignBar.style.transform = 'scaleX(0.96)';
+            radarCenter.textContent = '10,000';
+          }
+        });
+      });
+
+      // 7. Clickable Sensitivity Heatmap Matrix -> Syncs Sandbox
+      var matrixCells = document.querySelectorAll('.matrix-cell');
+      matrixCells.forEach(function (cell) {
+        cell.addEventListener('click', function () {
+          matrixCells.forEach(function (c) { c.classList.remove('ring-2', 'ring-light-secondary'); });
+          cell.classList.add('ring-2', 'ring-light-secondary');
+          priceInput.value = cell.getAttribute('data-cell-lift');
+          churnInput.value = cell.getAttribute('data-cell-churn');
+          updateSandbox();
+        });
+      });
+
+      // 8. Interactive Architecture Accordion
+      var accBtns = document.querySelectorAll('.acc-btn');
+      accBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var body = btn.parentElement.querySelector('.acc-body');
+          var icon = btn.querySelector('.acc-icon');
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (expanded) {
+            body.setAttribute('hidden', '');
+            icon.style.transform = 'rotate(0deg)';
+          } else {
+            body.removeAttribute('hidden');
+            icon.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+
+      updateSandbox();
+    })();
+  </script>
+
+
+</body></html>

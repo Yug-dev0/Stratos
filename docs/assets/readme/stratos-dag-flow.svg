@@ -1,0 +1,107 @@
+<svg width="1120" height="270" viewBox="0 0 1120 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stratos Multi-Agent DAG Topology Pipeline">
+  <defs>
+    <pattern id="dagDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#372626" />
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="270" rx="16" fill="#1E1415" />
+  <rect x="0" y="0" width="1120" height="270" rx="16" fill="url(#dagDots)" />
+  <rect x="1" y="1" width="1118" height="268" rx="15" stroke="#5B4041" stroke-width="1.2" />
+
+  <!-- Top Header Strip -->
+  <circle cx="24" cy="24" r="4" fill="#80D5CB">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="36" y="28" fill="#FFF8F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">
+    MULTI-AGENT ORCHESTRATION TOPOLOGY · DETERMINISTIC EXECUTION GRAPH
+  </text>
+  <text x="1096" y="28" fill="#80D5CB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">
+    7 WAVES · ZERO LLM ARITHMETIC
+  </text>
+  <line x1="20" y1="42" x2="1100" y2="42" stroke="#372626" />
+
+  <!-- Animated Connecting Edges -->
+  <g stroke-width="2" fill="none">
+    <!-- Supervisor to 5 Specialists -->
+    <path d="M 118 152 C 165 152, 175 72, 224 72" stroke="#80D5CB" stroke-opacity="0.7" />
+    <path d="M 118 152 C 165 152, 175 112, 224 112" stroke="#80D5CB" stroke-opacity="0.7" />
+    <path d="M 118 152 L 224 152" stroke="#80D5CB" stroke-opacity="0.7" />
+    <path d="M 118 152 C 165 152, 175 192, 224 192" stroke="#80D5CB" stroke-opacity="0.7" />
+    <path d="M 118 152 C 165 152, 175 232, 224 232" stroke="#80D5CB" stroke-opacity="0.7" />
+
+    <!-- Barrier into Skeptic -->
+    <path d="M 338 72 L 372 72 L 372 152" stroke="#80D5CB" stroke-opacity="0.6" />
+    <path d="M 338 112 L 372 112 L 372 152" stroke="#80D5CB" stroke-opacity="0.6" />
+    <path d="M 338 152 L 404 152" stroke="#FFB2B7" />
+    <path d="M 338 192 L 372 192 L 372 152" stroke="#80D5CB" stroke-opacity="0.6" />
+    <path d="M 338 232 L 372 232 L 372 152" stroke="#80D5CB" stroke-opacity="0.6" />
+
+    <!-- Main Pipeline Dashed Animated Flow -->
+    <path d="M 526 152 L 1060 152" stroke="#80D5CB" stroke-dasharray="6 6" stroke-width="2">
+      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.1s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  <!-- Flowing Telemetry Pulse Particle -->
+  <circle r="4" fill="#FFB2B7">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 118 152 L 280 152 L 465 152 L 620 152 L 775 152 L 930 152 L 1058 152" />
+  </circle>
+
+  <!-- Stage 0: Supervisor Intake -->
+  <g transform="translate(36, 122)">
+    <rect x="0" y="0" width="84" height="60" rx="12" fill="#271718" stroke="#FFB2B7" stroke-width="1.8" />
+    <text x="42" y="25" fill="#FFB2B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle">SUP</text>
+    <text x="42" y="42" fill="#FFF8F7" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Groq Router</text>
+  </g>
+
+  <!-- Wave 1: 5 Parallel Specialists -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">
+    <rect x="224" y="57" width="114" height="30" rx="15" fill="#003733" stroke="#80D5CB" stroke-width="1.4" />
+    <text x="281" y="76" fill="#99EFE5" text-anchor="middle">CFO · Solvency</text>
+
+    <rect x="224" y="97" width="114" height="30" rx="15" fill="#003733" stroke="#80D5CB" stroke-width="1.4" />
+    <text x="281" y="116" fill="#99EFE5" text-anchor="middle">GRO · Funnel</text>
+
+    <rect x="224" y="137" width="114" height="30" rx="15" fill="#003733" stroke="#80D5CB" stroke-width="1.4" />
+    <text x="281" y="156" fill="#99EFE5" text-anchor="middle">CTO · Compute</text>
+
+    <rect x="224" y="177" width="114" height="30" rx="15" fill="#003733" stroke="#80D5CB" stroke-width="1.4" />
+    <text x="281" y="196" fill="#99EFE5" text-anchor="middle">CS · Retention</text>
+
+    <rect x="224" y="217" width="114" height="30" rx="15" fill="#003733" stroke="#80D5CB" stroke-width="1.4" />
+    <text x="281" y="236" fill="#99EFE5" text-anchor="middle">PRD · Tiers</text>
+  </g>
+
+  <!-- Wave 2: Skeptic Audit -->
+  <g transform="translate(404, 118)">
+    <rect x="0" y="0" width="122" height="68" rx="12" fill="#67001B" stroke="#FFB2B7" stroke-width="1.8" />
+    <text x="61" y="24" fill="#FFD0D2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">WAVE 2 · AUDIT</text>
+    <text x="61" y="42" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Skeptic Audit</text>
+    <text x="61" y="57" fill="#FFB2B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Rebuttal Debate</text>
+  </g>
+
+  <!-- Wave 3: Conflict Arena -->
+  <g transform="translate(558, 118)">
+    <rect x="0" y="0" width="126" height="68" rx="12" fill="#271718" stroke="#E3BDBF" stroke-width="1.5" />
+    <text x="63" y="24" fill="#FFB2B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">WAVE 3 · ARENA</text>
+    <text x="63" y="42" fill="#FFF8F7" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Conflict Engine</text>
+    <text x="63" y="57" fill="#E3BDBF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Zero Voting Ties</text>
+  </g>
+
+  <!-- Wave 4: Python Simulation -->
+  <g transform="translate(716, 118)">
+    <rect x="0" y="0" width="132" height="68" rx="12" fill="#003733" stroke="#80D5CB" stroke-width="1.8" />
+    <text x="66" y="24" fill="#80D5CB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">WAVE 4 · PYTHON</text>
+    <text x="66" y="42" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Monte Carlo Sim</text>
+    <text x="66" y="57" fill="#99EFE5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">12-24mo NumPy/SciPy</text>
+  </g>
+
+  <!-- Wave 5: 15-Check Verification + Seal -->
+  <g transform="translate(880, 118)">
+    <rect x="0" y="0" width="198" height="68" rx="12" fill="#180A0B" stroke="#80D5CB" stroke-width="1.8" />
+    <text x="99" y="24" fill="#80D5CB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">WAVE 5 · GOVERNANCE</text>
+    <text x="99" y="42" fill="#FFF8F7" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">15-Check Verifier Gate</text>
+    <text x="99" y="57" fill="#99EFE5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">SHA-256 Sealed Report</text>
+  </g>
+</svg>

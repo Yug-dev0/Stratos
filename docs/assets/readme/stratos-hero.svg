@@ -1,0 +1,112 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stratos — AI Flight Simulator and Digital Twin Hero Banner">
+  <defs>
+    <pattern id="swissGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#372626" />
+    </pattern>
+    <linearGradient id="crimsonBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#95002A" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFB2B7" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#80D5CB" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#95002A" />
+      <stop offset="55%" stop-color="#BE123C" />
+      <stop offset="100%" stop-color="#80D5CB" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#95002A" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#1E1415" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian Frame -->
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="#1E1415" />
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#swissGrid)" />
+  <rect x="1" y="1" width="1198" height="318" rx="19" stroke="#5B4041" stroke-width="1.5" />
+
+  <!-- Subtle Glow Backdrop behind Radar -->
+  <circle cx="965" cy="160" r="150" fill="url(#coreGlow)" />
+
+  <!-- Top Telemetry Accent Strip -->
+  <rect x="48" y="34" width="290" height="26" rx="13" fill="#271718" stroke="#5B4041" stroke-width="1" />
+  <circle cx="66" cy="47" r="4" fill="#80D5CB">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <text x="80" y="51" fill="#99EFE5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.4">
+    OPERATIONAL DIGITAL TWIN · v2.4
+  </text>
+
+  <!-- Custom Stratos Emblem -->
+  <g transform="translate(48, 86)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="#95002A" stroke="#FFB2B7" stroke-opacity="0.35" stroke-width="1" />
+    <path d="M14 34L26 14L38 34" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M19.5 37L26 26L32.5 37" stroke="#99EFE5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Brand Wordmark & Value Proposition -->
+  <text x="118" y="128" fill="#FFF8F7" font-family="'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">
+    Stratos
+  </text>
+  <rect x="314" y="96" width="128" height="24" rx="12" fill="#67001B" stroke="#FFB2B7" stroke-opacity="0.45" />
+  <text x="378" y="112" fill="#FFD0D2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1">
+    FLIGHT SIMULATOR
+  </text>
+
+  <text x="48" y="176" fill="#E3BDBF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18.5" font-weight="400">
+    Adversarial AI executive board · Deterministic SaaS cash-flow engine · 15 verification gates
+  </text>
+
+  <!-- Animated Sweeping Horizon Line -->
+  <rect x="48" y="202" width="660" height="2" rx="1" fill="#372626" />
+  <rect x="48" y="202" width="220" height="2" rx="1" fill="url(#crimsonBeam)">
+    <animate attributeName="x" values="48;488;48" dur="4.5s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Bottom 3 Telemetry Metrics -->
+  <g transform="translate(48, 226)">
+    <rect x="0" y="0" width="206" height="62" rx="12" fill="#271718" stroke="#5B4041" />
+    <text x="16" y="25" fill="#AA888A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">COHORT SIMULATION</text>
+    <text x="16" y="48" fill="#80D5CB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">1,000+ Paths</text>
+
+    <rect x="224" y="0" width="206" height="62" rx="12" fill="#271718" stroke="#5B4041" />
+    <text x="240" y="25" fill="#AA888A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">OPINION VOTING</text>
+    <text x="240" y="48" fill="#FFB2B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">0 Deadlocks</text>
+
+    <rect x="448" y="0" width="212" height="62" rx="12" fill="#271718" stroke="#5B4041" />
+    <text x="464" y="25" fill="#AA888A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">AUDIT &amp; SEAL</text>
+    <text x="464" y="48" fill="#FFF8F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">15 Checks · SHA256</text>
+  </g>
+
+  <!-- Animated Orbital Twin Radar (Right Side) -->
+  <g transform="translate(965, 160)">
+    <circle cx="0" cy="0" r="118" fill="#180A0B" stroke="#372626" stroke-width="1.5" />
+    <line x1="-118" y1="0" x2="118" y2="0" stroke="#372626" stroke-width="1" />
+    <line x1="0" y1="-118" x2="0" y2="118" stroke="#372626" stroke-width="1" />
+
+    <!-- Outer Rotating Orbit -->
+    <g>
+      <circle cx="0" cy="0" r="102" fill="none" stroke="#5B4041" stroke-width="1.5" stroke-dasharray="10 7" />
+      <circle cx="0" cy="-102" r="5" fill="#FFB2B7" />
+      <circle cx="102" cy="0" r="4" fill="#80D5CB" />
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite" />
+    </g>
+
+    <!-- Middle Counter-Rotating Orbit -->
+    <g>
+      <circle cx="0" cy="0" r="74" fill="none" stroke="#80D5CB" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="20 9" />
+      <circle cx="-74" cy="0" r="4.5" fill="#99EFE5" />
+      <circle cx="0" cy="74" r="4.5" fill="#BE123C" />
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="12s" repeatCount="indefinite" />
+    </g>
+
+    <!-- Inner Ring & Readout -->
+    <circle cx="0" cy="0" r="46" fill="#271718" stroke="#95002A" stroke-width="2" />
+    <text x="0" y="-4" fill="#FFF8F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">
+      7 AGENTS
+    </text>
+    <text x="0" y="14" fill="#80D5CB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">
+      TWIN READY
+    </text>
+  </g>
+</svg>
