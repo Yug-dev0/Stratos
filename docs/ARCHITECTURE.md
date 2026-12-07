@@ -1,7 +1,7 @@
-# VentureTwin Architecture & System Specification
+# Stratos Architecture & System Specification
 
 > **Operational Digital Twin & AI Flight Simulator for SaaS Decision-Making**  
-> Built for the **SwarmFlow: Multi-Agent Task Coordination Engine** Hackathon
+> Built atop the **SwarmFlow: Multi-Agent Task Coordination Engine** architecture
 
 ---
 
