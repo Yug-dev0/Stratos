@@ -1,5 +1,5 @@
 """
-Deterministic Financial Calculation Engine for VentureTwin.
+Deterministic Financial Calculation Engine for Stratos.
 
 All financial metrics, affordability calculations, runway projections, and headcount
 economics MUST be calculated through these pure, independently testable functions.
@@ -12,11 +12,12 @@ def calculate_runway(cash_balance: float, monthly_net_burn: float) -> Optional[f
     """
     Calculates runway in months.
     If monthly_net_burn <= 0, returns None (cash-flow positive / self-sustaining).
-    Never returns arbitrary numbers like 999 as actual financial runway.
+    Clamps negative cash balances to 0.0 months before division.
     """
     if monthly_net_burn <= 0:
         return None
-    return round(float(cash_balance) / float(monthly_net_burn), 2)
+    safe_cash = max(0.0, float(cash_balance))
+    return round(safe_cash / float(monthly_net_burn), 2)
 
 
 def format_runway(runway: Optional[float]) -> str:
