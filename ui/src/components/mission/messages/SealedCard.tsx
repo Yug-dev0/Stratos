@@ -31,8 +31,8 @@ export const SealedCard: React.FC<SealedCardProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-full bg-[#006A63] flex items-center justify-center text-white font-bold text-sm">
-            ✓
+          <div className="w-7 h-7 rounded-full bg-[#006A63] flex items-center justify-center text-white">
+            <span className="material-symbols-outlined text-[16px]">verified</span>
           </div>
           <div>
             <div className="text-sm font-bold text-[#FFF8F7] flex items-center gap-2 flex-wrap font-title">
