@@ -1,3 +1,4 @@
+"""Algorithmic 15-check decision verification gate for Stratos reports."""
 import re
 from typing import List, Dict, Any, Optional
 from state.schemas import (
