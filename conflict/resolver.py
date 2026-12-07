@@ -119,8 +119,8 @@ def resolve_conflict_via_simulation(
         s_low = side_rankings[0]
         s_high = side_rankings[1]
         for strat in strategies:
-            net_low = s_low["runs"][strat]["net_contribution_12"]
-            net_high = s_high["runs"][strat]["net_contribution_12"]
+            net_low = s_low["runs"].get(strat, {}).get("net_contribution_12", 0.0)
+            net_high = s_high["runs"].get(strat, {}).get("net_contribution_12", 0.0)
             deltas[strat] = round(net_high - net_low, 2)
         conflict.isolated_simulation_deltas = deltas
 
