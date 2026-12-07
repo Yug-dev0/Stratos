@@ -14,12 +14,12 @@ export function useTypewriter(fullText: string = '', speedMs: number = 14, insta
     }
 
     setDisplayedLength(0);
+    const stepSize = 3;
     const interval = setInterval(() => {
       setDisplayedLength((prev) => {
-        const next = prev + 3; // jump 3 chars per tick for smooth natural velocity
+        const next = Math.min(fullText.length, prev + stepSize);
         if (next >= fullText.length) {
           clearInterval(interval);
-          return fullText.length;
         }
         return next;
       });
