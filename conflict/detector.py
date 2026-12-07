@@ -1,3 +1,4 @@
+"""Deterministic conflict detection across specialist recommendations and parameter bounds."""
 import hashlib
 from typing import List, Dict, Any, Optional
 from state.schemas import Finding, Conflict, Task, Evidence
@@ -22,7 +23,10 @@ def detect_contradictory_recommendations(findings: List[Finding]) -> List[Confli
     Degraded agent findings are excluded.
     """
     conflicts: List[Conflict] = []
-    valid_findings = [f for f in findings if not getattr(f, "degraded", False)]
+    valid_findings = sorted(
+        (f for f in findings if not getattr(f, "degraded", False)),
+        key=lambda f: f.agent.lower()
+    )
 
     seen_pairs = set()
     for i in range(len(valid_findings)):
@@ -62,7 +66,10 @@ def detect_non_overlapping_ranges(findings: List[Finding]) -> List[Conflict]:
     Degraded findings are excluded.
     """
     conflicts: List[Conflict] = []
-    valid_findings = [f for f in findings if not getattr(f, "degraded", False)]
+    valid_findings = sorted(
+        (f for f in findings if not getattr(f, "degraded", False)),
+        key=lambda f: f.agent.lower()
+    )
 
     assumptions_by_name: Dict[str, List[tuple[str, Any]]] = {}
     for f in valid_findings:
@@ -125,7 +132,10 @@ def detect_missing_evidence(findings: List[Finding]) -> List[Conflict]:
     Missing sources result in 'unresolved_material' status.
     """
     conflicts: List[Conflict] = []
-    valid_findings = [f for f in findings if not getattr(f, "degraded", False)]
+    valid_findings = sorted(
+        (f for f in findings if not getattr(f, "degraded", False)),
+        key=lambda f: f.agent.lower()
+    )
 
     for f in valid_findings:
         for asm in f.assumptions:
