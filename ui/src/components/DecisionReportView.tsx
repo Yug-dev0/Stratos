@@ -54,11 +54,15 @@ export const DecisionReportView: React.FC<Props> = ({ report, decisionId, onAppr
   const agentFindings = sec.agent_findings ?? [];
   const markdownReport = sec.markdown_report ?? '';
 
-  const handleCopyMarkdown = () => {
+  const handleCopyMarkdown = async () => {
     if (!markdownReport) return;
-    navigator.clipboard.writeText(markdownReport);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(markdownReport);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard permission denials cleanly in headless/restricted contexts
+    }
   };
 
   const handleDownloadMarkdown = () => {
