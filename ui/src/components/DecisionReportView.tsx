@@ -650,7 +650,7 @@ export const DecisionReportView: React.FC<Props> = ({ report, decisionId, onAppr
                 className="px-5 py-2 bg-[#95002A] hover:bg-[#BE123C] text-white font-semibold text-xs rounded-full shadow-sm transition flex items-center gap-1.5 cursor-pointer font-label"
               >
                 <span>View Decision Record in Calibration &amp; Memory</span>
-                <span>→</span>
+                <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
               </button>
             </div>
           </div>
