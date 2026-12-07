@@ -212,6 +212,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             pulsing={phase === 'intro_interact' || phase === 'login_confirm'}
             lightSweep={phase === 'intro_interact'}
             interactive={phase === 'auth_form'}
+            badgeText=""
             className="flex-col text-center"
           />
 
