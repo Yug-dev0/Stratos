@@ -1,5 +1,8 @@
+"""SQLite-backed workflow state checkpointer for resumable DAG execution."""
 import sqlite3
 import json
+from contextlib import closing
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 from state.shared_state import WorkflowState
@@ -13,7 +16,7 @@ class SQLiteCheckpointer:
         return sqlite3.connect(self.db_path)
 
     def _init_db(self) -> None:
-        with self._get_connection() as conn:
+        with closing(self._get_connection()) as conn:
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS checkpoints (
                     decision_id TEXT,
@@ -26,9 +29,8 @@ class SQLiteCheckpointer:
             conn.commit()
 
     def save_checkpoint(self, state: WorkflowState, task_id: str) -> None:
-        with self._get_connection() as conn:
+        with closing(self._get_connection()) as conn:
             state_json = state.model_dump_json()
-            from datetime import datetime, timezone
             now = datetime.now(timezone.utc).isoformat()
             conn.execute("""
                 INSERT OR REPLACE INTO checkpoints (decision_id, task_id, timestamp, state_json)
@@ -37,7 +39,7 @@ class SQLiteCheckpointer:
             conn.commit()
 
     def load_latest_checkpoint(self, decision_id: str) -> Optional[WorkflowState]:
-        with self._get_connection() as conn:
+        with closing(self._get_connection()) as conn:
             cursor = conn.cursor()
             cursor.execute("""
                 SELECT state_json FROM checkpoints
@@ -52,7 +54,7 @@ class SQLiteCheckpointer:
             return None
 
     def get_completed_tasks(self, decision_id: str) -> List[str]:
-        with self._get_connection() as conn:
+        with closing(self._get_connection()) as conn:
             cursor = conn.cursor()
             cursor.execute("""
                 SELECT task_id FROM checkpoints
