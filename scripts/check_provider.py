@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Universal verification script for whichever LLM provider is active in .env
+Universal Stratos provider check for whichever LLM provider is active in .env
 (OpenAI, Cerebras, Gemini, Anthropic, or OpenAI-compatible).
 Usage:
     python scripts/check_provider.py
