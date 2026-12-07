@@ -75,6 +75,15 @@ export const CompanyGraphView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 text-[11px] font-mono text-[#5B4041]">
+          {selectedNodeId && (
+            <button
+              type="button"
+              onClick={() => setSelectedNodeId(null)}
+              className="px-2.5 py-0.5 rounded-full bg-[#FFF0F0] hover:bg-[#F9E2E3] text-[#95002A] border border-[#E3BDBF] text-[10px] font-semibold transition cursor-pointer"
+            >
+              Clear Selection
+            </button>
+          )}
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#95002A]" /> Plan
           </span>
