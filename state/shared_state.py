@@ -58,3 +58,11 @@ class WorkflowState(BaseModel):
             self.tasks[task_id].status = "failed"
             self.tasks[task_id].error = error
 
+    def completed_task_count(self) -> int:
+        """Returns number of tasks in terminal 'done' state."""
+        return sum(1 for t in self.tasks.values() if t.status == "done")
+
+    def failed_task_count(self) -> int:
+        """Returns number of tasks currently marked as failed."""
+        return sum(1 for t in self.tasks.values() if t.status == "failed")
+
