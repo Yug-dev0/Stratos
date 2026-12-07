@@ -137,6 +137,8 @@ def get_company_snapshot(file_path: Optional[Path] = None) -> Dict[str, Any]:
 
 def load_seeded_decisions(file_path: Optional[Path] = None) -> List[Dict[str, Any]]:
     path = file_path or SEEDED_DECISIONS_PATH
+    if not path.exists():
+        return []
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
