@@ -10,8 +10,8 @@ from agents.llm_client import LLMClient
 
 
 class AgentChatRequest(BaseModel):
-    agent_key: str
-    message: str
+    agent_key: str = Field(..., min_length=1, max_length=64)
+    message: str = Field(..., min_length=1, max_length=4000)
     history: Optional[List[Dict[str, str]]] = None
 
 
