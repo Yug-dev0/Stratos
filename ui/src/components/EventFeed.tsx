@@ -77,8 +77,9 @@ export const EventFeed: React.FC<Props> = ({ events, embedded = false }) => {
                   </span>
                 )}
                 {e.payload?.error && (
-                  <span className="text-[#BA1A1A] text-[10px] truncate max-w-sm" title={e.payload.error}>
-                    ⚠️ {e.payload.error}
+                  <span className="inline-flex items-center gap-1 text-[#BA1A1A] text-[10px] truncate max-w-sm" title={e.payload.error}>
+                    <span className="material-symbols-outlined text-[12px]">warning</span>
+                    <span className="truncate">{e.payload.error}</span>
                   </span>
                 )}
               </div>
