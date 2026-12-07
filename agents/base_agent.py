@@ -1,4 +1,5 @@
 import asyncio
+import inspect
 import time
 import logging
 from typing import Dict, Any, Optional, Callable, List
@@ -37,7 +38,7 @@ class BaseAgent:
         if tool_name not in self.tools:
             raise ValueError(f"Agent {self.name} has no access to tool '{tool_name}'")
         func = self.tools[tool_name]
-        if asyncio.iscoroutinefunction(func):
+        if inspect.iscoroutinefunction(func):
             return await func(**kwargs)
         return func(**kwargs)
 
