@@ -41,7 +41,7 @@ export const SkepticChallenge: React.FC<SkepticChallengeProps> = ({
       {/* Audit Claim */}
       <div className="bg-[#FFF0F0] rounded-lg p-2.5 border border-[#E3BDBF]">
         <div className="flex items-start gap-2">
-          <span className="text-[#95002A] text-sm mt-0.5">⚠️</span>
+          <span className="material-symbols-outlined text-[#95002A] text-[16px] mt-0.5">warning</span>
           <p className="text-xs text-[#1E1415] leading-relaxed font-body font-medium">
             {claimText}
           </p>
