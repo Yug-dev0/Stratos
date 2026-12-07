@@ -33,6 +33,10 @@ def validate_scrape_url(url: str) -> Tuple[bool, str]:
         return False, "URL cannot be empty."
 
     url = url.strip()
+    if any(ch in url for ch in ("\r", "\n", "\x00")):
+        return False, "URL contains invalid control characters."
+    if len(url) > 2048:
+        return False, "URL exceeds maximum length (2048 characters)."
     if "://" in url:
         if not (url.startswith("http://") or url.startswith("https://")):
             return False, "URL scheme must be http or https."
