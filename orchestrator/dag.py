@@ -1,3 +1,4 @@
+"""Topological task DAG validation and dependency scheduling for Stratos waves."""
 from typing import Dict, List, Set, Optional, Any
 from state.schemas import Task
 
@@ -8,6 +9,8 @@ class DAGCycleError(DAGValidationError):
     pass
 
 class TaskDAG:
+    """Directed Acyclic Graph of specialist, audit, simulation, and synthesis tasks."""
+
     def __init__(self):
         self.tasks: Dict[str, Task] = {}
 
