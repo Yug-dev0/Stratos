@@ -79,6 +79,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Attach standard browser hardening headers across API and static UI responses."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    return response
+
 # In-memory session stores for active decisions
 active_workflows: Dict[str, WorkflowState] = {}
 active_supervisors: Dict[str, Supervisor] = {}
