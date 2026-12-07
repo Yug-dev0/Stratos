@@ -28,7 +28,7 @@ export const SimulationMatrix: React.FC<SimulationMatrixProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-[#006A63] text-sm">🎲</span>
+          <span className="material-symbols-outlined text-[#006A63] text-[18px]">casino</span>
           <div>
             <span className="text-xs font-bold text-[#1E1415] font-title">Simulation Engine Matrix</span>
             <div className="text-[10px] text-[#5B4041] font-mono">12-Month Monte Carlo &amp; Discrete Solvers</div>
