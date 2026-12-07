@@ -579,7 +579,7 @@ export const CompanyContextCard: React.FC<CompanyContextCardProps> = ({
       {extractionSummary && (
         <div className="bg-[#99EFE5]/35 border border-[#006A63]/30 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-base">✨</span>
+            <span className="material-symbols-outlined text-[16px] text-[#006A63]">auto_awesome</span>
             <span className="text-[#003733] font-semibold">
               Extracted {extractionSummary.extractedCount} fields from {extractionSummary.sources.join(', ')}.
             </span>
