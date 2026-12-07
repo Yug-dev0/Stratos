@@ -46,7 +46,7 @@ export const SystemNotice: React.FC<SystemNoticeProps> = ({
           <span className={`text-[9px] px-2 py-0.5 rounded-full border uppercase tracking-wider font-semibold ${badgeClass}`}>
             {badgeLabel}
           </span>
-          {title && <span className="font-semibold text-[#1E1415]">{title}</span>}
+          {title && <span className="font-semibold text-[#1E1415]">{title.replace(/[⚡🛡️]/gu, '').trim()}</span>}
         </div>
         <span className="text-[10px] text-[#5B4041] tabular-nums">{timestamp}</span>
       </div>
