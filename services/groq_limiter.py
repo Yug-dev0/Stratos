@@ -236,6 +236,14 @@ class GroqRateLimiter:
             self._last_call_timestamp = time.time()
             return total_slept
 
+    def get_rate_limit_snapshot(self) -> Dict[str, Any]:
+        """Returns read-only remaining token and reset telemetry per model."""
+        return {
+            "remaining_tokens": dict(self._remaining_tokens),
+            "tokens_reset_at": dict(self._tokens_reset_at),
+            "last_call_timestamp": self._last_call_timestamp,
+        }
+
 
 # Global singleton instance
 groq_rate_limiter = GroqRateLimiter()
