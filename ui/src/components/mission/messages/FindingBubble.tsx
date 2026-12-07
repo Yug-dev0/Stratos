@@ -80,8 +80,9 @@ export const FindingBubble: React.FC<FindingBubbleProps> = ({
         </div>
 
         {finding.recovered_via_backup && (
-          <span className="text-[9px] font-mono px-2 py-0.5 rounded-full border border-[#006A63]/30 bg-[#99EFE5]/40 text-[#003733] font-semibold">
-            🛡️ Backup Telemetry
+          <span className="inline-flex items-center gap-1 text-[9px] font-mono px-2 py-0.5 rounded-full border border-[#006A63]/30 bg-[#99EFE5]/40 text-[#003733] font-semibold">
+            <span className="material-symbols-outlined text-[12px]">shield</span>
+            <span>Backup Telemetry</span>
           </span>
         )}
       </div>
