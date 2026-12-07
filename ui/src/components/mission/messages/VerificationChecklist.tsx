@@ -19,7 +19,7 @@ export const VerificationChecklist: React.FC<VerificationChecklistProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-[#006A63] text-sm">🛡️</span>
+          <span className="material-symbols-outlined text-[#006A63] text-[18px]">verified_user</span>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-bold text-[#1E1415] font-title">Algorithmic Verification Gate</span>
@@ -54,10 +54,12 @@ export const VerificationChecklist: React.FC<VerificationChecklistProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                  <span className={`w-4 h-4 rounded-full flex items-center justify-center ${
                     isPassed ? 'bg-[#99EFE5] text-[#003733]' : 'bg-[#BA1A1A] text-white'
                   }`}>
-                    {isPassed ? '✓' : '✕'}
+                    <span className="material-symbols-outlined text-[11px] font-bold">
+                      {isPassed ? 'check' : 'close'}
+                    </span>
                   </span>
                   <span className="font-semibold text-[#1E1415] text-xs font-title">{r.check_name}</span>
                 </div>
