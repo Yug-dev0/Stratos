@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import asyncio
 from pathlib import Path
 from datetime import datetime, timezone
@@ -83,6 +84,8 @@ active_workflows: Dict[str, WorkflowState] = {}
 active_supervisors: Dict[str, Supervisor] = {}
 decision_records_store: List[Dict[str, Any]] = []
 
+_SERVER_START_TIME = time.monotonic()
+
 class HealthStatus(BaseModel):
     status: str
     version: str
@@ -90,6 +93,7 @@ class HealthStatus(BaseModel):
     provider: str
     model: str
     probe_latency_ms: Optional[float] = None
+    uptime_seconds: float = 0.0
 
 class FailureInjectionRequest(BaseModel):
     agent: str
@@ -226,7 +230,6 @@ elif os.path.exists(public_agents):
 
 @app.get("/api/health", response_model=HealthStatus)
 async def health(probe: bool = False):
-    import time
     llm_mode = os.getenv("LLM_MODE", "mock").lower().strip()
     provider = os.getenv("LLM_PROVIDER", "mock").lower().strip()
     model = (os.getenv("LLM_MODEL") or "mock-agent-v1").strip()
@@ -283,7 +286,8 @@ async def health(probe: bool = False):
         llm_mode=llm_mode,
         provider=provider,
         model=model,
-        probe_latency_ms=probe_latency
+        probe_latency_ms=probe_latency,
+        uptime_seconds=round(max(0.0, time.monotonic() - _SERVER_START_TIME), 2)
     )
 
 @app.get("/api/company")
