@@ -31,6 +31,8 @@ export const AgentAvatar: React.FC<AgentAvatarProps> = ({
 
   return (
     <span
+      role="img"
+      aria-label={`${meta.name} — ${meta.role}`}
       className={`inline-flex items-center justify-center rounded-full border shrink-0 select-none ${dims} ${palette} ${className}`}
       title={`${meta.name} (${meta.role})`}
     >
