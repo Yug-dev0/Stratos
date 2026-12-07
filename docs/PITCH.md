@@ -1,13 +1,13 @@
-# VentureTwin — Quick Executive Pitch & Judge Q&A Guide
+# Stratos — Quick Executive Pitch & Judge Q&A Guide
 
-> **Your 3-minute cheat sheet to explain VentureTwin with complete confidence.**  
-> Designed for hackathon presentations, judge demos, recruiter walkthroughs, and investor pitches.
+> **Your 3-minute cheat sheet to explain Stratos with complete confidence.**  
+> Designed for executive demos, architectural walkthroughs, and stakeholder briefings.
 
 ---
 
 ## 1. The 10-Second Elevator Pitch
 
-> **"VentureTwin is an AI flight simulator for SaaS CEOs. Before a company makes an irreversible pricing or business decision, an AI executive team stress-tests it from opposing departmental perspectives, settles disagreements using deterministic financial simulations instead of voting, survives agent failures mid-run, and produces a mathematically verified decision report."**
+> **"Stratos is an AI flight simulator for SaaS CEOs. Before a company makes an irreversible pricing or business decision, an AI executive team stress-tests it from opposing departmental perspectives, settles disagreements using deterministic financial simulations instead of voting, survives agent failures mid-run, and produces a mathematically verified decision report."**
 
 ---
 
