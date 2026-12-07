@@ -29,7 +29,7 @@ export const ConflictCard: React.FC<ConflictCardProps> = ({ conflict, timestamp 
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="text-[#95002A] text-xs">⚔️</span>
+          <span className="material-symbols-outlined text-[#95002A] text-[15px]">swords</span>
           <span className="text-xs font-bold text-[#95002A] uppercase tracking-wider font-mono">
             Executive Conflict Arena
           </span>
@@ -81,7 +81,7 @@ export const ConflictCard: React.FC<ConflictCardProps> = ({ conflict, timestamp 
       {isResolved ? (
         <div className="bg-[#99EFE5]/35 border border-[#006A63]/30 rounded-lg p-2.5 space-y-1">
           <div className="flex items-center gap-1.5 text-[11px] text-[#003733] font-semibold">
-            <span>✓</span>
+            <span className="material-symbols-outlined text-[14px]">check_circle</span>
             <span>Verdict: {conflict.verdict}</span>
           </div>
           {conflict.method && (
