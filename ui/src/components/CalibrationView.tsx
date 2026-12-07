@@ -109,7 +109,11 @@ export const CalibrationView: React.FC = () => {
         <p className="text-xs text-[#5B4041] mb-4">Audited outcomes showing where simulation models were accurate vs where assumptions drifted</p>
 
         <div className="space-y-4">
-          {seeded.map((dec: any) => (
+          {seeded.length === 0 ? (
+            <div className="p-6 bg-[#FFF8F7] rounded-xl border border-[#E3BDBF] text-center text-xs text-[#5B4041] font-mono">
+              No historical decision calibration records available yet.
+            </div>
+          ) : seeded.map((dec: any) => (
             <div key={dec.id} className="p-4 bg-[#FFF8F7] rounded-xl border border-[#E3BDBF]">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-[#E3BDBF]">
                 <div>
@@ -155,7 +159,7 @@ export const CalibrationView: React.FC = () => {
                 </div>
               </div>
             </div>
-          ))}
+          )))}
         </div>
       </div>
     </div>
