@@ -34,13 +34,13 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status, errorMsg }) => {
   const [showTooltip, setShowTooltip] = useState(false);
 
   const configs: Record<ConnectorStatus, { label: string; icon: string; cls: string }> = {
-    not_connected:        { label: 'Not Connected', icon: '○', cls: 'bg-[#FFF0F0] text-[#5B4041] border-[#E3BDBF]' },
-    connecting:           { label: 'Connecting...', icon: '◌', cls: 'bg-amber-50 text-[#B45309] border-amber-300 animate-pulse' },
-    connected:            { label: 'Connected',     icon: '●', cls: 'bg-[#99EFE5] text-[#003733] border-[#006A63]/30' },
-    sandbox_connected:    { label: 'Sandbox',       icon: '◑', cls: 'bg-[#99EFE5] text-[#003733] border-[#006A63]/30' },
-    syncing:              { label: 'Syncing',       icon: '↻', cls: 'bg-[#FFF0F0] text-[#95002A] border-[#95002A]/30 animate-pulse' },
-    error:                { label: 'Error',         icon: '✕', cls: 'bg-[#FFDAD6] text-[#93000A] border-[#BA1A1A]/30' },
-    awaiting_credentials: { label: 'Not Connected', icon: '○', cls: 'bg-[#FFF0F0] text-[#5B4041] border-[#E3BDBF]' },
+    not_connected:        { label: 'Not Connected', icon: 'radio_button_unchecked', cls: 'bg-[#FFF0F0] text-[#5B4041] border-[#E3BDBF]' },
+    connecting:           { label: 'Connecting...', icon: 'sync', cls: 'bg-amber-50 text-[#B45309] border-amber-300' },
+    connected:            { label: 'Connected',     icon: 'check_circle', cls: 'bg-[#99EFE5] text-[#003733] border-[#006A63]/30' },
+    sandbox_connected:    { label: 'Sandbox',       icon: 'science', cls: 'bg-[#99EFE5] text-[#003733] border-[#006A63]/30' },
+    syncing:              { label: 'Syncing',       icon: 'sync', cls: 'bg-[#FFF0F0] text-[#95002A] border-[#95002A]/30' },
+    error:                { label: 'Error',         icon: 'error', cls: 'bg-[#FFDAD6] text-[#93000A] border-[#BA1A1A]/30' },
+    awaiting_credentials: { label: 'Not Connected', icon: 'radio_button_unchecked', cls: 'bg-[#FFF0F0] text-[#5B4041] border-[#E3BDBF]' },
   };
 
   const cfg = configs[status];
@@ -54,7 +54,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status, errorMsg }) => {
         onMouseEnter={() => hasTooltip && setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
       >
-        <span>{cfg.icon}</span>
+        <span className="material-symbols-outlined text-[12px]">{cfg.icon}</span>
         <span>{cfg.label}</span>
       </span>
       {showTooltip && tooltipContent && (
