@@ -600,13 +600,21 @@ export const CompanyContextCard: React.FC<CompanyContextCardProps> = ({
 
       {/* Part D: Company Information Form */}
       <div className="space-y-5 pt-3 border-t border-[#E3BDBF]">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#5B4041] font-mono">
-            Company Information Specification
-          </h3>
-          <span className="text-[11px] text-[#5B4041] font-mono">
-            {requiredFieldKeys.length - missingFieldsList.length}/{requiredFieldKeys.length} Required Filled
-          </span>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#5B4041] font-mono">
+              Company Information Specification
+            </h3>
+            <span className="text-[11px] text-[#5B4041] font-mono tabular-nums">
+              {requiredFieldKeys.length - missingFieldsList.length}/{requiredFieldKeys.length} Required Filled
+            </span>
+          </div>
+          <div className="w-full h-1.5 bg-[#FFF0F0] rounded-full overflow-hidden border border-[#E3BDBF]">
+            <div
+              className="h-full bg-[#006A63] rounded-full transition-all duration-300"
+              style={{ width: `${Math.round(((requiredFieldKeys.length - missingFieldsList.length) / requiredFieldKeys.length) * 100)}%` }}
+            />
+          </div>
         </div>
 
         {/* Row 1: Company Name & Stage */}
