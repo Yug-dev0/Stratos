@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Nango from '@nangohq/frontend';
 import {
   ConnectorStatusInfo,
@@ -31,6 +31,15 @@ export const ConnectIntegrationModal: React.FC<ConnectIntegrationModalProps> = (
   const [activeTab, setActiveTab] = useState<'sso' | 'sandbox' | 'custom'>('sso');
   const [accountEmail, setAccountEmail] = useState('');
   const [customKey, setCustomKey] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -142,8 +151,8 @@ export const ConnectIntegrationModal: React.FC<ConnectIntegrationModalProps> = (
         {/* Modal Header */}
         <div className="flex items-center justify-between p-5 border-b border-[#E3BDBF] bg-[#FFF8F7]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFF0F0] border border-[#E3BDBF] flex items-center justify-center text-lg">
-              ⚡
+            <div className="w-10 h-10 rounded-xl bg-[#FFF0F0] border border-[#E3BDBF] flex items-center justify-center text-[#95002A]">
+              <span className="material-symbols-outlined text-[20px]">bolt</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -159,9 +168,10 @@ export const ConnectIntegrationModal: React.FC<ConnectIntegrationModalProps> = (
           </div>
           <button
             onClick={onClose}
-            className="text-[#5B4041] hover:text-[#1E1415] transition p-1.5 rounded-full hover:bg-[#FFF0F0] text-sm cursor-pointer"
+            aria-label="Close integration modal"
+            className="text-[#5B4041] hover:text-[#1E1415] transition p-1.5 rounded-full hover:bg-[#FFF0F0] cursor-pointer inline-flex items-center"
           >
-            ✕
+            <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
 
@@ -256,7 +266,7 @@ export const ConnectIntegrationModal: React.FC<ConnectIntegrationModalProps> = (
             <div className="space-y-4">
               <div className="bg-[#FFF8F7] border border-[#E3BDBF] rounded-xl p-4 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#006A63]">
-                  <span>⚗️</span>
+                  <span className="material-symbols-outlined text-[16px]">science</span>
                   <span>Instant Test Environment</span>
                 </div>
                 <p className="text-xs text-[#5B4041] leading-relaxed">
@@ -278,7 +288,7 @@ export const ConnectIntegrationModal: React.FC<ConnectIntegrationModalProps> = (
             <form onSubmit={handleCustomKeySubmit} className="space-y-4">
               <div className="bg-[#FFF8F7] border border-[#E3BDBF] rounded-xl p-4 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#1E1415]">
-                  <span>🔑</span>
+                  <span className="material-symbols-outlined text-[16px]">key</span>
                   <span>In-App Credential Storage</span>
                 </div>
                 <p className="text-xs text-[#5B4041] leading-relaxed">
