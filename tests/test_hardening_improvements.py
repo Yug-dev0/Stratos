@@ -111,3 +111,13 @@ async def test_state_counters_and_event_bus_awaitables():
     assert len(bus.subscribers) == 1
     await bus.emit("decision_received", "supervisor", {"ok": True})
     assert received == ["decision_received"]
+
+
+def test_auth_domain_validation_and_missing_seeded_loader(tmp_path):
+    from api.auth import create_user
+    from data.loader import load_seeded_decisions
+
+    with pytest.raises(ValueError):
+        create_user("invalid@localhost", "StrongPass123!", "Test Exec")
+
+    assert load_seeded_decisions(tmp_path / "does_not_exist.json") == []
