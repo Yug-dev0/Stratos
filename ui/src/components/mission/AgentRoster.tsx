@@ -159,8 +159,8 @@ const AgentCard: React.FC<AgentCardProps> = ({
             />
           </div>
           {status === 'done' && (
-            <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#006A63] border border-white flex items-center justify-center text-[8px] text-white font-bold">
-              ✓
+            <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#006A63] border border-white flex items-center justify-center text-white">
+              <span className="material-symbols-outlined text-[9px] font-bold">check</span>
             </div>
           )}
           {status === 'working' && (
