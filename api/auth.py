@@ -87,7 +87,7 @@ def verify_password(password: str, hashed: str) -> bool:
 def create_user(email: str, password: str, full_name: str, role: str = "Executive") -> Dict[str, Any]:
     """Create a new user account."""
     email_clean = email.strip().lower()
-    if not email_clean or "@" not in email_clean:
+    if not email_clean or "@" not in email_clean or "." not in email_clean.split("@", 1)[1]:
         raise ValueError("Invalid email address format.")
     if len(password) < 8:
         raise ValueError("Password must be at least 8 characters.")
