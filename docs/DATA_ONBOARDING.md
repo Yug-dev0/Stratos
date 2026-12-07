@@ -1,6 +1,6 @@
-# VentureTwin — Data-First Onboarding & Company Context Engine
+# Stratos — Data-First Onboarding & Company Context Engine
 
-> **A technical breakdown of document ingestion, website scraping, heuristic and LLM extraction, provenance tracking, and dynamic company grounding in VentureTwin.**
+> **A technical breakdown of document ingestion, website scraping, heuristic and LLM extraction, provenance tracking, and dynamic company grounding in Stratos.**
 
 ---
 
@@ -8,7 +8,7 @@
 
 In real enterprise decision-making, companies do not conform to hardcoded JSON configuration files. When leadership teams evaluate critical strategic questions, the decision intelligence platform must ingest and understand their specific business model, customer segments, pricing tiers, unit economics, and competitive headwinds.
 
-VentureTwin features a **Data-First Onboarding Engine** that dynamically populates company context from two primary ingestion pathways:
+Stratos features a **Data-First Onboarding Engine** that dynamically populates company context from two primary ingestion pathways:
 1. **Unstructured Markdown Documents:** Executive summaries, pitch decks, investor memos, and internal strategy docs.
 2. **Public Corporate Websites:** Automated, SSRF-protected scraping of corporate domains, product pages, and pricing tiers.
 
