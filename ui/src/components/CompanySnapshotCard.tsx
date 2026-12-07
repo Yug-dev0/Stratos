@@ -77,6 +77,8 @@ export const CompanySnapshotCard: React.FC<Props> = ({
         </div>
 
         <button
+          type="button"
+          aria-expanded={false}
           onClick={() => setIsExpanded(true)}
           className="text-[11px] font-label font-semibold text-[#FFB2B7] hover:text-white px-2.5 py-0.5 rounded-full bg-[#2B1B1C] hover:bg-[#372626] border border-[#5B4041] transition shrink-0 cursor-pointer"
         >
@@ -130,6 +132,8 @@ export const CompanySnapshotCard: React.FC<Props> = ({
           )}
           {compact && isExpanded && (
             <button
+              type="button"
+              aria-expanded={true}
               onClick={() => setIsExpanded(false)}
               className="px-3 py-1.5 rounded-full bg-[#1E1415] text-[#FFF8F7] text-[11px] font-semibold transition cursor-pointer font-label"
             >
