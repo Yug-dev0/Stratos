@@ -80,3 +80,34 @@ def test_services_scraper_validation_and_rate_limiter_snapshot():
 
     with pytest.raises(ValidationError):
         AgentChatRequest(agent_key="cfo", message="")
+
+
+@pytest.mark.asyncio
+async def test_state_counters_and_event_bus_awaitables():
+    from state.schemas import Decision, Task
+    from state.shared_state import WorkflowState
+    from state.event_bus import EventBus
+
+    ws = WorkflowState(
+        decision=Decision(id="dec_test_cnt", prompt="Test pricing?", decision_type="free_plan"),
+        tasks={
+            "t1": Task(id="t1", owner_agent="cfo", status="done"),
+            "t2": Task(id="t2", owner_agent="cto", status="failed"),
+            "t3": Task(id="t3", owner_agent="growth", status="pending"),
+        },
+    )
+    assert ws.completed_task_count() == 1
+    assert ws.failed_task_count() == 1
+
+    received = []
+    bus = EventBus()
+
+    async def on_event(evt):
+        received.append(evt.type)
+        bus.unsubscribe(on_event)
+
+    bus.subscribe(on_event)
+    bus.subscribe(on_event)
+    assert len(bus.subscribers) == 1
+    await bus.emit("decision_received", "supervisor", {"ok": True})
+    assert received == ["decision_received"]
