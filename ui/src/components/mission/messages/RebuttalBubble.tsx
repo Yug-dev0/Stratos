@@ -20,17 +20,17 @@ export const RebuttalBubble: React.FC<RebuttalBubbleProps> = ({ rebuttal, timest
 
   const stanceLower = (rebuttal.stance || '').toLowerCase();
   let stanceStyle = 'bg-[#FFF0F0] text-[#5B4041] border-[#E3BDBF]';
-  let stanceIcon = '💬';
+  let stanceIcon = 'chat_bubble';
 
   if (stanceLower.includes('concede')) {
     stanceStyle = 'bg-[#99EFE5] text-[#003733] border-[#006A63]/30';
-    stanceIcon = '🤝';
+    stanceIcon = 'handshake';
   } else if (stanceLower.includes('defend')) {
     stanceStyle = 'bg-[#FFDAD6] text-[#93000A] border-[#BA1A1A]/30';
-    stanceIcon = '🛡️';
+    stanceIcon = 'shield';
   } else if (stanceLower.includes('compromise')) {
     stanceStyle = 'bg-amber-50 text-[#B45309] border-amber-300';
-    stanceIcon = '⚖️';
+    stanceIcon = 'balance';
   }
 
   const isValidNumber = (val?: number | null): val is number => {
@@ -60,7 +60,7 @@ export const RebuttalBubble: React.FC<RebuttalBubbleProps> = ({ rebuttal, timest
             <span className="text-xs font-bold text-[#1E1415] font-title">{meta.name}</span>
             <span className="text-[10px] text-[#5B4041] font-mono">rebuttal:</span>
             <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-semibold flex items-center gap-1 ${stanceStyle}`}>
-              <span>{stanceIcon}</span>
+              <span className="material-symbols-outlined text-[12px]">{stanceIcon}</span>
               <span>{rebuttal.stance}</span>
             </span>
           </div>
