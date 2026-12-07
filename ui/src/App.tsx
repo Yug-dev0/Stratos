@@ -379,7 +379,7 @@ export const App: React.FC = () => {
             <div className="h-5 w-[1px] bg-[#E3BDBF] hidden md:block shrink-0" />
 
             {/* Clean Single-Row Swiss Navigation Pills */}
-            <nav className="flex items-center gap-1 bg-[#FFF8F7] p-1 rounded-full border border-[#E3BDBF] shrink-0">
+            <nav aria-label="Primary Workspace Views" className="flex items-center gap-1 bg-[#FFF8F7] p-1 rounded-full border border-[#E3BDBF] shrink-0">
               <button
                 onClick={() => setActiveTab('console')}
                 className={`px-2.5 lg:px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer font-label flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
