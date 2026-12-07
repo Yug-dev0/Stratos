@@ -1105,7 +1105,7 @@ def build_consolidated_report(
     disclaimers = [
         f"Operational Telemetry Notice: All financial metrics and telemetry originate from the {company_display_name} operational dataset.",
         "Deterministic Simulation Disclaimer: Outputs reflect mathematical modeling of specified assumptions, not guaranteed outcomes.",
-        "Decision Support Only: Strategic recommendations require explicit human sign-off; VentureTwin does not execute external actions."
+        "Decision Support Only: Strategic recommendations require explicit human sign-off; Stratos does not execute external actions."
     ]
 
     rep = Report(
