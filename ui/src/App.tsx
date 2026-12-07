@@ -127,6 +127,16 @@ export const App: React.FC = () => {
     }
   }, [hasGivenPrompt, activeTab]);
 
+  // Allow Escape key to dismiss Finding Inspector modal cleanly
+  useEffect(() => {
+    if (!selectedFinding) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedFinding(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedFinding]);
+
   // Data-first onboarding: only fetch health status on login.
   // DO NOT automatically fetch or initialize synthetic company data.
   useEffect(() => {
