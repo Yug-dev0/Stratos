@@ -58,3 +58,25 @@ def test_simulation_runway_clamp_and_param_bounds():
     assert clamp_param_value("free_to_paid_conversion", -1.0) == spec.lower_bound
     assert clamp_param_value("free_to_paid_conversion", 99.0) == spec.upper_bound
     assert clamp_param_value("unknown_param", 42.5) == 42.5
+
+
+def test_services_scraper_validation_and_rate_limiter_snapshot():
+    from services.website_scraper import validate_scrape_url
+    from services.groq_limiter import groq_rate_limiter
+    from services.agent_chat import AgentChatRequest
+    from pydantic import ValidationError
+
+    ok, msg = validate_scrape_url("https://example.com\nX-Injected: 1")
+    assert ok is False
+    assert "control" in msg.lower()
+
+    long_url = "https://example.com/" + ("a" * 2050)
+    ok_len, msg_len = validate_scrape_url(long_url)
+    assert ok_len is False
+    assert "maximum length" in msg_len.lower()
+
+    snap = groq_rate_limiter.get_rate_limit_snapshot()
+    assert "remaining_tokens" in snap and "tokens_reset_at" in snap
+
+    with pytest.raises(ValidationError):
+        AgentChatRequest(agent_key="cfo", message="")
