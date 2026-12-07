@@ -159,7 +159,7 @@ export const CalibrationView: React.FC = () => {
                 </div>
               </div>
             </div>
-          )))}
+          ))}
         </div>
       </div>
     </div>
