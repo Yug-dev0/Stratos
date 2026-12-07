@@ -30,3 +30,18 @@ async def test_base_agent_execute_tool_without_deprecation_warning():
     assert res_async == 8
     assert res_sync == 9
     assert not any("iscoroutinefunction" in str(w.message) for w in caught)
+
+
+def test_api_health_uptime_and_security_headers():
+    from api.app import app
+
+    client = TestClient(app)
+    res = client.get("/api/health")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["status"] == "ok"
+    assert isinstance(body["uptime_seconds"], (int, float))
+    assert body["uptime_seconds"] >= 0.0
+    assert res.headers.get("x-content-type-options") == "nosniff"
+    assert res.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+    assert res.headers.get("x-frame-options") == "SAMEORIGIN"
