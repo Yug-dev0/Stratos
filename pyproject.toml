@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "venturetwin"
 version = "0.1.0"
-description = "VentureTwin: AI Flight Simulator & Operational Digital Twin for SaaS CEOs (SwarmFlow Hackathon)"
+description = "Stratos: AI Flight Simulator & Operational Digital Twin for SaaS Founders"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
