@@ -72,13 +72,17 @@ export const PhaseStepper: React.FC<PhaseStepperProps> = ({
                   <span
                     className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
                       isCurrent
-                        ? 'bg-white text-[#95002A] animate-pulse'
+                        ? 'bg-white text-[#95002A]'
                         : isCompleted
                         ? 'bg-[#006A63] text-white'
                         : 'bg-[#FFF0F0] text-[#8F6F70]'
                     }`}
                   >
-                    {isCompleted ? '✓' : step.num}
+                    {isCompleted ? (
+                      <span className="material-symbols-outlined text-[11px]">check</span>
+                    ) : (
+                      step.num
+                    )}
                   </span>
                   <span>{step.label}</span>
                 </div>
