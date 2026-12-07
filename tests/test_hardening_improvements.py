@@ -45,3 +45,16 @@ def test_api_health_uptime_and_security_headers():
     assert res.headers.get("x-content-type-options") == "nosniff"
     assert res.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
     assert res.headers.get("x-frame-options") == "SAMEORIGIN"
+
+
+def test_simulation_runway_clamp_and_param_bounds():
+    from simulation.finance import calculate_runway
+    from simulation.params import clamp_param_value, SIM_PARAMS
+
+    assert calculate_runway(-50000.0, 10000.0) == 0.0
+    assert calculate_runway(100000.0, -500.0) is None
+
+    spec = SIM_PARAMS["free_to_paid_conversion"]
+    assert clamp_param_value("free_to_paid_conversion", -1.0) == spec.lower_bound
+    assert clamp_param_value("free_to_paid_conversion", 99.0) == spec.upper_bound
+    assert clamp_param_value("unknown_param", 42.5) == 42.5
