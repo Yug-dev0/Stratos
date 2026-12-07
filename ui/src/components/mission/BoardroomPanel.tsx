@@ -254,18 +254,25 @@ export const BoardroomPanel: React.FC<BoardroomPanelProps> = ({
     }
   }, [allMessages.length, completedSimCount, userHasScrolledUp, scrollToBottom]);
 
-  // Click outside listener for dropdown
+  // Click outside or Escape listener for dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setShowModeDropdown(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowModeDropdown(false);
+      }
+    };
     if (showModeDropdown) {
       document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('keydown', handleKeyDown);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [showModeDropdown]);
 
