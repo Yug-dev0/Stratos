@@ -443,7 +443,14 @@ export const OrchestrationGraph: React.FC<Props> = ({
                 onClick={() => {
                   if (finding && isClickable) onSelectFinding(finding);
                 }}
-                className={`group ${
+                onKeyDown={(e) => {
+                  if (finding && isClickable && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    onSelectFinding(finding);
+                  }
+                }}
+                role={isClickable ? 'button' : undefined}
+                className={`group focus:outline-none ${
                   isClickable ? 'cursor-pointer' : 'cursor-default'
                 }`}
                 tabIndex={isClickable ? 0 : -1}
