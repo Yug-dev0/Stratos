@@ -1,3 +1,4 @@
+"""Canonical simulation parameter bounds, defaults, and monotonicity metadata."""
 from typing import Dict, Any, Literal
 from pydantic import BaseModel
 
@@ -9,6 +10,13 @@ class SimParamSpec(BaseModel):
     default: float
     favorable_direction: Literal["higher", "lower"]
     description: str
+
+def clamp_param_value(param_name: str, value: float) -> float:
+    """Clamps a proposed numeric value into the registered SimParamSpec bounds."""
+    spec = SIM_PARAMS.get(param_name)
+    if spec is None:
+        return float(value)
+    return max(spec.lower_bound, min(spec.upper_bound, float(value)))
 
 SIM_PARAMS: Dict[str, SimParamSpec] = {
     "free_to_paid_conversion": SimParamSpec(
