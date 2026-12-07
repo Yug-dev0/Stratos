@@ -328,11 +328,16 @@ Verify provider connectivity:
 ```bash
 # Run full backend verification suite
 .venv/bin/pytest -q
-# 231 passed, 3 skipped
 
-# Verify UI integrity + TypeScript + Vite bundle
-npm --prefix ui run build
+# Verify TypeScript types, UI number audit, and Vite bundle
+npm --prefix ui run typecheck && npm --prefix ui run build
 ```
+
+### Keyboard Shortcuts & Accessibility
+
+- **`Enter` / `Space`** on any verified SVG DAG node opens the Finding Inspector modal.
+- **`Escape`** closes the Finding Inspector modal, Boardroom mode selector, or Integration Connector modal cleanly.
+- **`Enter` / `Shift + Enter`** in the Boardroom prompt submits an inquiry or inserts a multiline break.
 
 ---
 
