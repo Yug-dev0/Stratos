@@ -86,9 +86,11 @@ export const DirectAgentChatBubble: React.FC<DirectChatProps> = ({ chatItem, tim
           <div className="pt-2 border-t border-[#E3BDBF] flex flex-wrap gap-1.5">
             {formattedMetrics.map(([k, v]) => {
               const displayVal = typeof v === 'number'
-                ? v > 1000
+                ? Math.abs(v) >= 1000
                   ? v.toLocaleString()
-                  : v.toString()
+                  : Number.isInteger(v)
+                  ? v.toString()
+                  : v.toFixed(2)
                 : String(v);
 
               return (
