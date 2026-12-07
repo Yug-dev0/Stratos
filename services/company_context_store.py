@@ -1,7 +1,9 @@
+"""SQLite-backed company onboarding profile store with provenance tracking."""
 import os
 import json
 import sqlite3
 import secrets
+from contextlib import closing
 from datetime import datetime, timezone
 from typing import Dict, Any, List, Optional
 
