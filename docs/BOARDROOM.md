@@ -1,6 +1,6 @@
-# VentureTwin — The Executive Boardroom & Direct Agent Dialogue
+# Stratos — The Executive Boardroom & Direct Agent Dialogue
 
-> **A technical guide to the Cursor-inspired Boardroom panel, Whole Board multi-agent orchestration, and direct 1-on-1 specialist executive chat.**
+> **A technical guide to the Boardroom copilot panel, Whole Board multi-agent orchestration, and direct 1-on-1 specialist executive chat.**
 
 ---
 
@@ -8,7 +8,7 @@
 
 In complex SaaS strategy, an executive needs both **comprehensive multi-agent simulation** and the ability to have **focused, direct dialogue** with specific domain leaders. 
 
-The **VentureTwin Boardroom** provides a Cursor-inspired, sliding executive intelligence console on the right side of the workspace. It unifies two distinct operational paradigms:
+The **Stratos Boardroom** provides a sliding executive intelligence drawer on the right side of the workspace. It unifies two distinct operational paradigms:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
