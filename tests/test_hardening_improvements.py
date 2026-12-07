@@ -121,3 +121,13 @@ def test_auth_domain_validation_and_missing_seeded_loader(tmp_path):
         create_user("invalid@localhost", "StrongPass123!", "Test Exec")
 
     assert load_seeded_decisions(tmp_path / "does_not_exist.json") == []
+
+
+@pytest.mark.asyncio
+async def test_report_contains_stratos_governance_disclaimer():
+    from orchestrator.supervisor import Supervisor
+
+    sup = Supervisor(use_mock=True)
+    state = await sup.run("Should we launch a free plan?")
+    assert state.report is not None
+    assert any("Stratos does not execute external actions" in d for d in state.report.disclaimers)
