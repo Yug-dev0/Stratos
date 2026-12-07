@@ -58,7 +58,7 @@ jobs:
         working-directory: ui
         run: npm install
 
-      - name: Run Prebuild Number Audit and Vite Build
+      - name: Run TypeScript Typecheck, Prebuild Audit, and Vite Build
         working-directory: ui
-        run: npm run build
+        run: npm run typecheck && npm run build
 
