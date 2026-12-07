@@ -1,7 +1,7 @@
-# VentureTwin — Tech Stack, Architecture & Engineering Tradeoffs
+# Stratos — Tech Stack, Architecture & Engineering Tradeoffs
 
-> **A technical breakdown of the architecture, engineering tradeoffs, agent communication protocols, and empirical simulation conflict resolution in VentureTwin.**  
-> Designed for technical judges, system architects, and senior engineering interviewers.
+> **A technical breakdown of the architecture, engineering tradeoffs, agent communication protocols, and empirical simulation conflict resolution in Stratos.**  
+> Designed for engineering teams, system architects, and technical reviewers.
 
 ---
 
@@ -9,7 +9,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                       REACT 19 SPA (Vite 6, Cursor Dark Theme)              │
+│                       REACT 19 SPA (Vite 6, Swiss Editorial UI)             │
 │  [ Decision Console ] [ Decision Report ] [ Calibration ] [ Company Graph ] │
 │  [ + Connect Company Data Flow ]          [ 💬 Boardroom Panel (Chat) ]     │
 └───────────────────────▲───────────────────────────────────────▲─────────────┘
