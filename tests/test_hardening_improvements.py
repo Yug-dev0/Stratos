@@ -84,12 +84,13 @@ def test_services_scraper_validation_and_rate_limiter_snapshot():
 
 @pytest.mark.asyncio
 async def test_state_counters_and_event_bus_awaitables():
-    from state.schemas import Decision, Task
+    from state.schemas import Task
     from state.shared_state import WorkflowState
     from state.event_bus import EventBus
+    from orchestrator.parser import parse_decision_query
 
     ws = WorkflowState(
-        decision=Decision(id="dec_test_cnt", prompt="Test pricing?", decision_type="free_plan"),
+        decision=parse_decision_query("Should we launch a free plan?"),
         tasks={
             "t1": Task(id="t1", owner_agent="cfo", status="done"),
             "t2": Task(id="t2", owner_agent="cto", status="failed"),
@@ -109,8 +110,8 @@ async def test_state_counters_and_event_bus_awaitables():
     bus.subscribe(on_event)
     bus.subscribe(on_event)
     assert len(bus.subscribers) == 1
-    await bus.emit("decision_received", "supervisor", {"ok": True})
-    assert received == ["decision_received"]
+    await bus.emit("task_created", "supervisor", {"ok": True})
+    assert received == ["task_created"]
 
 
 def test_auth_domain_validation_and_missing_seeded_loader(tmp_path):
@@ -126,8 +127,10 @@ def test_auth_domain_validation_and_missing_seeded_loader(tmp_path):
 @pytest.mark.asyncio
 async def test_report_contains_stratos_governance_disclaimer():
     from orchestrator.supervisor import Supervisor
+    from orchestrator.parser import parse_decision_query
 
-    sup = Supervisor(use_mock=True)
-    state = await sup.run("Should we launch a free plan?")
+    sup = Supervisor()
+    decision = parse_decision_query("Should we launch a free plan?")
+    state = await sup.execute_workflow(decision)
     assert state.report is not None
     assert any("Stratos does not execute external actions" in d for d in state.report.disclaimers)
